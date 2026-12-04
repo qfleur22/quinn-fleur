@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { RoomPage, WallCard } from '@/components/home/room-page'
-import { RoomLink } from '@/components/home/room-link'
-import { ContactMethods } from '@/components/home/contact-methods'
-import { ContactForm } from '@/components/home/contact-form'
+import { ContentCard, ContentPageLayout } from '@/components/apothecary/content-page-layout'
+import { ThemedLink } from '@/components/apothecary/themed-link'
+import { ContactMethods } from '@/components/apothecary/contact-methods'
+import { ContactForm } from '@/components/apothecary/contact-form'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <RoomPage>
-      <WallCard title="About me">
+    <ContentPageLayout>
+      <ContentCard title="About me">
         <div className="relative mx-auto mb-8 h-64 w-48 overflow-hidden ornate-gold p-2 sm:h-80 sm:w-60">
           <img
             src="/gallery/quinn-portrait.png"
@@ -25,31 +25,27 @@ export default function AboutPage() {
           developer, activist, and doer of things. I&apos;ve found that I consistently send people
           resources and things and wanted to have them all in one place for ease of access.
           I&apos;m a polyamorous, non-binary, trans man,{' '}
-          <RoomLink href="/drag">drag king</RoomLink>, food insecurity and disability
+          <ThemedLink href="/drag">drag king</ThemedLink>, food insecurity and disability
           advocate. I spend a lot of my time in my garden, cooking and distributing meals and
           groceries to my neighbors and friends, making bad art and shitty poetry, and spending
-          time with my friends, ESA (Chloe) and my girlfriend{' '}
-          <RoomLink href="/evie">Evie</RoomLink>.
+          time with my friends, ESA (Chloe), and my girlfriend Evie.
         </p>
         <p>
-          My aesthetic is solar-punk whimsy witch. I like gaming,{' '}
-          <RoomLink href="/resources/anime">anime</RoomLink>, researching and collecting{' '}
-          <RoomLink href="/resources">resources</RoomLink>, science fiction, and working on my
-          battle jackets.
+          My aesthetic is solar-punk whimsy witch. I like gaming, anime, science fiction, and
+          working on my battle jackets.
         </p>
         <p>
           I also spend a lot of time working on my mental health and trauma. I have developed a
           flow chart site for{' '}
-          <RoomLink href="https://dbt.quinnfleur.com">DBT skills</RoomLink> that helps the user
+          <ThemedLink href="https://dbt.quinnfleur.com">DBT skills</ThemedLink> that helps the user
           navigate through skills when they&apos;re in crisis. I spend a lot of time working on
           these skills, optimizing life for my AuDHD brain and shadow work, which I try to share
           with my friends and community.
         </p>
         <p>
-          I have <RoomLink href="/eds">Ehlers-Danlos Syndrome</RoomLink> and a variety of co-occurring conditions which may have me
+          I have <ThemedLink href="/eds">Ehlers-Danlos Syndrome</ThemedLink> and a variety of co-occurring conditions which may have me
           using different accommodations like a cane or wheelchair depending on the day. 
-          I have done a lot of research on my conditions and like sharing that knowledge with others. 
-          To that end, I have created a <RoomLink href="/resources">resources</RoomLink> page that I update regularly with my findings.
+          I have done a lot of research on my conditions and like sharing that knowledge with others.
         </p>
 
         <section id="contact" className="scroll-mt-[12.5rem] space-y-5 border-t border-room-brown/30 pt-8 sm:scroll-mt-[15rem]">
@@ -66,7 +62,7 @@ export default function AboutPage() {
             <ContactForm />
           </div>
         </section>
-      </WallCard>
-    </RoomPage>
+      </ContentCard>
+    </ContentPageLayout>
   )
 }

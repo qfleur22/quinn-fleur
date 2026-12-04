@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { DragLightbox } from '@/components/home/drag-lightbox'
+import { DragLightbox } from '@/components/apothecary/drag-lightbox'
 import { DragLook } from '@/models/drag-look'
 import { DragPhoto } from '@/models/drag-photo'
 import { DragVideo } from '@/models/drag-video'

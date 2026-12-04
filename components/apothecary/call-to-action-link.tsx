@@ -1,4 +1,4 @@
-export const GuideCta = ({
+export const CallToActionLink = ({
   href,
   label,
   isDominant = false,
@@ -19,7 +19,7 @@ export const GuideCta = ({
         href={href}
         target={isRemote ? '_blank' : undefined}
         rel={isRemote ? 'noopener noreferrer' : undefined}
-        className={`inline-flex max-w-full items-center justify-center rounded-full border-2 border-room-gold bg-room-teal text-center font-display text-room-gold shadow-md transition hover:bg-[#0f5c53] ${sizeClass}`}
+        className={`apothecary-cta ${sizeClass}`}
       >
         {label}
       </a>

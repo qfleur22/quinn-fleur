@@ -1,4 +1,4 @@
-export const LivingRoom = ({
+export const LivingRoomFooter = ({
   compact = false,
   showTagline = true,
 }: {

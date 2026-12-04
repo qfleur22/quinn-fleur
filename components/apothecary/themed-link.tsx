@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-export const RoomLink = ({
+export const ThemedLink = ({
   href,
   children,
   isExternal = false,
@@ -9,8 +9,6 @@ export const RoomLink = ({
   children: React.ReactNode
   isExternal?: boolean
 }) => {
-  const className =
-    'text-room-teal underline decoration-room-gold underline-offset-4'
   const isRemote =
     isExternal || href.startsWith('http') || href.startsWith('mailto:')
 
@@ -20,7 +18,7 @@ export const RoomLink = ({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={className}
+        className="themed-link"
       >
         {children}
       </a>
@@ -28,7 +26,7 @@ export const RoomLink = ({
   }
 
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className="themed-link">
       {children}
     </Link>
   )

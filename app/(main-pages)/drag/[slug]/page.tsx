@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { RoomPage, WallCard } from '@/components/home/room-page'
-import { RoomLink } from '@/components/home/room-link'
-import { GuideCta } from '@/components/home/guide-cta'
+import { ContentCard, ContentPageLayout } from '@/components/apothecary/content-page-layout'
+import { ThemedLink } from '@/components/apothecary/themed-link'
+import { CallToActionLink } from '@/components/apothecary/call-to-action-link'
 import { dragLooks, getDragLook } from '@/data/drag-gallery'
 
 export const generateStaticParams = () => {
@@ -42,8 +42,8 @@ export default async function DragLookPage({
   }
 
   return (
-    <RoomPage>
-      <WallCard title="Quinnty Fre$h $exxx">
+    <ContentPageLayout>
+      <ContentCard title="Quinnty Fre$h $exxx">
         <p className="font-gallery text-xl italic text-room-brown">{look.lookName}</p>
         <div className="relative mx-auto mb-2 h-80 w-56 overflow-hidden ornate-gold p-2 sm:h-[28rem] sm:w-80">
           <img
@@ -58,11 +58,11 @@ export default async function DragLookPage({
             {[look.event, look.takenOn].filter(Boolean).join(' · ')}
           </p>
         ) : null}
-        <GuideCta href={look.socialHref} label={look.socialLabel} isDominant />
+        <CallToActionLink href={look.socialHref} label={look.socialLabel} isDominant />
         <p className="text-center">
-          <RoomLink href="/drag">Back to all looks</RoomLink>
+          <ThemedLink href="/drag">Back to all looks</ThemedLink>
         </p>
-      </WallCard>
-    </RoomPage>
+      </ContentCard>
+    </ContentPageLayout>
   )
 }

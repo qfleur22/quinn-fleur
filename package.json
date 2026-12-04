@@ -9,7 +9,9 @@
     "lint": "next lint",
     "pages:build": "next build",
     "pages:deploy": "wrangler pages deploy out",
-    "deploy": "npm run build && npm run pages:deploy"
+    "workers:deploy": "wrangler deploy",
+    "workers:upload": "wrangler versions upload",
+    "deploy": "npm run build && npm run workers:deploy"
   },
   "dependencies": {
     "browserslist": "^4.28.9",
@@ -28,6 +30,7 @@
     "eslint-config-next": "15.5.7",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.3"
+    "typescript": "^5.7.3",
+    "wrangler": "^4.86.0"
   }
 }

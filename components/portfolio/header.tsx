@@ -7,10 +7,9 @@ export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const navItems = [
-    { label: 'Home', href: '/' },
-    { label: 'Portfolio', href: '/portfolio' },
+    { label: 'Home', href: '/#home' },
     { label: 'Resume', href: '/resume' },
-    { label: 'Projects', href: '/portfolio#projects' },
+    { label: 'Projects', href: '/#projects' },
     { label: 'Contact', href: '/about#contact' },
   ]
 
@@ -19,7 +18,7 @@ export const Header = () => {
       <nav className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <a 
-            href="/portfolio#home" 
+            href="/#home" 
             className="text-2xl font-bold text-gradient hover:opacity-80 transition-opacity"
           >
             Quinn Fleur

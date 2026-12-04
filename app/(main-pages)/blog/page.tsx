@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { RoomPage, WallCard } from '@/components/home/room-page'
+import { ContentCard, ContentPageLayout } from '@/components/apothecary/content-page-layout'
 
 export const metadata: Metadata = {
   title: 'Blog',
@@ -8,14 +8,14 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <RoomPage>
-      <WallCard title="Blog">
+    <ContentPageLayout>
+      <ContentCard title="Blog">
         <p>
           This book is still being bound. I&apos;m gathering essays and notes, and they&apos;ll
           live here when they&apos;re ready to leave the desk.
         </p>
         <p className="font-script text-2xl text-room-teal">Check back soon.</p>
-      </WallCard>
-    </RoomPage>
+      </ContentCard>
+    </ContentPageLayout>
   )
 }

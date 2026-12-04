@@ -1,5 +1,5 @@
-import { Header } from '@/components/header'
-import { Footer } from '@/components/footer'
+import { Header } from '@/components/portfolio/header'
+import { Footer } from '@/components/portfolio/footer'
 import { Briefcase, GraduationCap, Users, Code, TestTube, Accessibility, Download } from 'lucide-react'
 
 export default function ResumePage() {

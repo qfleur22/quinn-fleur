@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { RoomPage, WallCard } from '@/components/home/room-page'
-import { DragFollow } from '@/components/home/drag-follow'
-import { DragGallery } from '@/components/home/drag-gallery'
+import { ContentCard, ContentPageLayout } from '@/components/apothecary/content-page-layout'
+import { DragFollow } from '@/components/apothecary/drag-follow'
+import { DragGallery } from '@/components/apothecary/drag-gallery'
 import { dragLooks, dragPhotos, dragVideos } from '@/data/drag-gallery'
 
 export const metadata: Metadata = {
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function DragPage() {
   return (
-    <RoomPage>
-      <WallCard title="Quinnty Fre$h $exxx" wide="xl">
+    <ContentPageLayout>
+      <ContentCard title="Quinnty Fre$h $exxx" wide="xl">
         <div className="relative mx-auto mb-8 h-80 w-56 overflow-hidden ornate-gold p-2 sm:h-[28rem] sm:w-80">
           <img
             src="/gallery/quinnty-transcowboy.png"
@@ -31,7 +31,7 @@ export default function DragPage() {
         <div className="border-t border-room-brown/30 pt-8">
           <DragGallery photos={dragPhotos} videos={dragVideos} looks={dragLooks} />
         </div>
-      </WallCard>
-    </RoomPage>
+      </ContentCard>
+    </ContentPageLayout>
   )
 }

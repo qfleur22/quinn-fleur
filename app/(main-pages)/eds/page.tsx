@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import { RoomPage, WallCard } from '@/components/home/room-page'
-import { GuideCta } from '@/components/home/guide-cta'
+import { ContentCard, ContentPageLayout } from '@/components/apothecary/content-page-layout'
+import { CallToActionLink } from '@/components/apothecary/call-to-action-link'
 
 export const metadata: Metadata = {
   title: 'Living in a Body That Bends',
@@ -76,13 +76,13 @@ const guideTopics = [
 
 export default function EdsPage() {
   return (
-    <RoomPage>
-      <WallCard title="Living in a Body That Bends" wide="xl">
+    <ContentPageLayout>
+      <ContentCard title="Living in a Body That Bends" wide="xl">
         <p className="font-gallery text-xl italic text-room-brown">
           Ehlers-Danlos Syndrome, Disability, and Learning How to Live With My Body
         </p>
 
-        <GuideCta href={GUIDE_HREF} label={GUIDE_CTA} isDominant />
+        <CallToActionLink href={GUIDE_HREF} label={GUIDE_CTA} isDominant />
 
         <p>Hi, I&apos;m Quinn.</p>
         <p>
@@ -106,7 +106,7 @@ export default function EdsPage() {
         </p>
         <p>And for a long time, I didn&apos;t have a map for any of it.</p>
 
-        <GuideCta href={GUIDE_HREF} label={GUIDE_CTA} />
+        <CallToActionLink href={GUIDE_HREF} label={GUIDE_CTA} />
 
         <Section title="So, You Think You’re Hypermobile?">
           <p className="italic">A guide from one trans EDSer to another.</p>
@@ -316,7 +316,7 @@ export default function EdsPage() {
             HSD, love someone who&apos;s beginning this process, or simply want to understand what
             living with a connective-tissue disorder can actually look like:
           </p>
-          <GuideCta href={GUIDE_HREF} label={GUIDE_CTA} isDominant />
+          <CallToActionLink href={GUIDE_HREF} label={GUIDE_CTA} isDominant />
           <p className="text-center font-display text-2xl text-room-teal">
             So, You Think You’re Hypermobile?
           </p>
@@ -355,8 +355,8 @@ export default function EdsPage() {
             it&apos;s &ldquo;just EDS.&rdquo;
           </p>
         </Section>
-      </WallCard>
-    </RoomPage>
+      </ContentCard>
+    </ContentPageLayout>
   )
 }
 

@@ -7,10 +7,12 @@ export const metadata: Metadata = {
     default: 'Quinn Fleur',
     template: '%s · Quinn Fleur',
   },
-  description: 'Make yourself at home — a little corner of the internet from Quinn Fleur.',
+  description:
+    'Portfolio of Quinn Fleur — full-stack web developer crafting accessible, performant web experiences.',
   openGraph: {
     title: 'Quinn Fleur',
-    description: 'Make yourself at home — a little corner of the internet from Quinn Fleur.',
+    description:
+      'Portfolio of Quinn Fleur — full-stack web developer crafting accessible, performant web experiences.',
     type: 'website',
   },
 }

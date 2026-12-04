@@ -3,7 +3,7 @@
 import { useEffect, useState, type MouseEvent } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { PothosPlant } from '@/components/home/pothos-plant'
+import { PothosPlant } from '@/components/apothecary/pothos-plant'
 import { BookLink } from '@/models/book-link'
 
 const books: BookLink[] = [
@@ -33,19 +33,11 @@ const books: BookLink[] = [
   },
   {
     title: 'Portfolio',
-    href: '/portfolio',
+    href: '/',
     tone: 'gold',
     heightClass: 'h-[9.6rem] sm:h-[11.8rem]',
     widthClass: 'w-8 sm:w-10',
     tilt: 1.8,
-  },
-  {
-    title: 'Resources',
-    href: '/resources',
-    tone: 'brown',
-    heightClass: 'h-[8rem] sm:h-[10rem]',
-    widthClass: 'w-7 sm:w-10',
-    tilt: -0.6,
   },
   {
     title: 'EDS',
@@ -54,14 +46,6 @@ const books: BookLink[] = [
     heightClass: 'h-[8.6rem] sm:h-[10.8rem]',
     widthClass: 'w-6 sm:w-8',
     tilt: 0.8,
-  },
-  {
-    title: 'Store',
-    href: '/store',
-    tone: 'gold',
-    heightClass: 'h-[8.5rem] sm:h-[10.6rem]',
-    widthClass: 'w-6 sm:w-8',
-    tilt: -1.7,
   },
   {
     title: 'Blog',
@@ -117,18 +101,14 @@ const isBookActive = ({
     return pathname === '/drag' || pathname.startsWith('/drag/')
   }
 
-  if (book.href === '/store') {
-    return pathname === '/store' || pathname.startsWith('/store/') || pathname === '/transition'
-  }
-
-  if (book.href === '/resources') {
-    return pathname === '/resources' || pathname.startsWith('/resources/')
+  if (book.href === '/') {
+    return pathname === '/'
   }
 
   return pathname === book.href
 }
 
-export const Bookshelf = ({ sticky = true }: { sticky?: boolean }) => {
+export const BookshelfNavigation = ({ sticky = true }: { sticky?: boolean }) => {
   const pathname = usePathname()
   const [hash, setHash] = useState('')
 
