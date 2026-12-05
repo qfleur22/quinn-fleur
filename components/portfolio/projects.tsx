@@ -14,7 +14,7 @@ export const Projects = () => {
           impactful digital experiences.
         </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-2">
           {featuredProjects.map((project) => (
             <div key={project.name} className="project-card">
               <div className="project-card-image-wrap">

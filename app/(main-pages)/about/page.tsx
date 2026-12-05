@@ -1,68 +1,138 @@
 import type { Metadata } from 'next'
-import { ContentCard, ContentPageLayout } from '@/components/apothecary/content-page-layout'
-import { ThemedLink } from '@/components/apothecary/themed-link'
-import { ContactMethods } from '@/components/apothecary/contact-methods'
-import { ContactForm } from '@/components/apothecary/contact-form'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Code, HeartHandshake, Sparkles } from 'lucide-react'
+import { Header } from '@/components/portfolio/header'
+import { Footer } from '@/components/portfolio/footer'
+import { ContactForm } from '@/components/portfolio/contact-form'
+import { ContactMethods } from '@/components/portfolio/contact-methods'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'A little about Quinn Fleur — developer, organizer, and neighbor.',
+  description:
+    'About Quinn Fleur — full-stack developer focused on accessible, community-centered web experiences.',
 }
 
 export default function AboutPage() {
   return (
-    <ContentPageLayout>
-      <ContentCard title="About me">
-        <div className="relative mx-auto mb-8 h-64 w-48 overflow-hidden ornate-gold p-2 sm:h-80 sm:w-60">
-          <img
-            src="/gallery/quinn-portrait.png"
-            alt="Portrait of Quinn Fleur"
-            className="h-full w-full object-cover object-[center_20%]"
-          />
-        </div>
-        <p>
-          Hi, I&apos;m Quinten Thistle Fleur, also known as Quinn. I&apos;m a 30-year-old web
-          developer, activist, and doer of things. I&apos;ve found that I consistently send people
-          resources and things and wanted to have them all in one place for ease of access.
-          I&apos;m a polyamorous, non-binary, trans man,{' '}
-          <ThemedLink href="/drag">drag king</ThemedLink>, food insecurity and disability
-          advocate. I spend a lot of my time in my garden, cooking and distributing meals and
-          groceries to my neighbors and friends, making bad art and shitty poetry, and spending
-          time with my friends, ESA (Chloe), and my girlfriend Evie.
-        </p>
-        <p>
-          My aesthetic is solar-punk whimsy witch. I like gaming, anime, science fiction, and
-          working on my battle jackets.
-        </p>
-        <p>
-          I also spend a lot of time working on my mental health and trauma. I have developed a
-          flow chart site for{' '}
-          <ThemedLink href="https://dbt.quinnfleur.com">DBT skills</ThemedLink> that helps the user
-          navigate through skills when they&apos;re in crisis. I spend a lot of time working on
-          these skills, optimizing life for my AuDHD brain and shadow work, which I try to share
-          with my friends and community.
-        </p>
-        <p>
-          I have <ThemedLink href="/eds">Ehlers-Danlos Syndrome</ThemedLink> and a variety of co-occurring conditions which may have me
-          using different accommodations like a cane or wheelchair depending on the day. 
-          I have done a lot of research on my conditions and like sharing that knowledge with others.
-        </p>
+    <main className="min-h-screen bg-black">
+      <Header />
+      <div className="pt-20">
+        <AboutContent />
+      </div>
+      <Footer />
+    </main>
+  )
+}
 
-        <section id="contact" className="scroll-mt-[12.5rem] space-y-5 border-t border-room-brown/30 pt-8 sm:scroll-mt-[15rem]">
-          <h2 className="font-display text-3xl text-room-teal sm:text-4xl">
-            Want to get in touch with me?
+const AboutContent = () => {
+  return (
+    <div className="bg-black py-12">
+      <div className="container mx-auto max-w-5xl px-4">
+        <div className="mb-16 text-center">
+          <h1 className="mb-4 text-4xl font-bold text-gradient md:text-5xl">About Quinn</h1>
+          <p className="text-xl text-neon-cyan">Full-Stack Developer & Community Builder</p>
+        </div>
+
+        <section className="mb-16 grid items-center gap-10 md:grid-cols-[220px_1fr]">
+          <div className="relative mx-auto h-64 w-48 overflow-hidden rounded-lg border border-neon-cyan/40 md:mx-0 md:h-72 md:w-56">
+            <Image
+              src="/gallery/quinn-portrait.png"
+              alt="Portrait of Quinn Fleur"
+              fill
+              className="object-cover object-[center_20%]"
+            />
+          </div>
+          <div className="bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 rounded-lg border border-neon-cyan/30 p-6">
+            <p className="text-lg leading-relaxed text-white/90">
+              I&apos;m Quinn Fleur, a Charlotte-based full-stack developer who builds accessible,
+              high-impact web applications. I currently develop live on-air tools at Gray Media, and
+              previously spent years at Vanguard improving global navigation, accessibility, and
+              client-facing microservices.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="mb-6 flex items-center gap-3 text-3xl font-bold text-neon-green">
+            <Code className="h-8 w-8" />
+            How I work
           </h2>
-          <p>
-            You can reach me through any of these, or send a note with
-            the form below, which lands in my inbox at quinndelafleur@gmail.com.
+          <div className="space-y-5 text-lg leading-relaxed text-white/90">
+            <p>
+              I care about software that is usable under real constraints — keyboard-first
+              navigation, screen readers, and interfaces that stay clear when someone is tired,
+              in pain, or in a hurry. That shows up in WCAG-minded UI, maintainable TypeScript, and
+              collaboration with design, product, and operations.
+            </p>
+            <p>
+              Outside client work I ship community platforms and wellness tools, including{' '}
+              <Link href="/#projects" className="text-neon-cyan underline underline-offset-4">
+                T4TCLT
+              </Link>
+              ,{' '}
+              <Link href="/#projects" className="text-neon-cyan underline underline-offset-4">
+                Neuroqueer Apothecary
+              </Link>
+              , and an interactive{' '}
+              <a
+                href="https://dbt.quinnfleur.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-neon-cyan underline underline-offset-4"
+              >
+                DBT skills
+              </a>{' '}
+              flowchart for crisis support.
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="mb-6 flex items-center gap-3 text-3xl font-bold text-neon-green">
+            <HeartHandshake className="h-8 w-8" />
+            Community
+          </h2>
+          <div className="bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 rounded-lg border border-neon-cyan/30 p-6 text-lg leading-relaxed text-white/90">
+            <p>
+              I am a food insecurity activist, cooking and distributing meals for unhoused
+              neighbors and folks who are food insecure with dietary restrictions in mind. I also advocate for disability and trans
+              community resources, and I share what I learn as someone living with Ehlers-Danlos
+              syndrome and AuDHD through the <Link href="nueroqueerapothecary.com" className="text-neon-cyan underline underline-offset-4">Neueroqueer Apothecary</Link>. 
+            </p>
+          </div>
+        </section>
+
+        <section className="mb-8">
+          <h2 className="mb-6 flex items-center gap-3 text-3xl font-bold text-neon-green">
+            <Sparkles className="h-8 w-8" />
+            Beyond the keyboard
+          </h2>
+          <p className="text-lg leading-relaxed text-white/90">
+            When I&apos;m not shipping code, I garden, cook, make drag as Quinnty Fresh, and
+            work on art, poetry, and battle jackets. The through-line is the same: make space for
+            people to feel at home.
           </p>
-          <ContactMethods />
-          <div className="border-t border-room-brown/30 pt-6">
-            <h3 className="mb-4 font-display text-2xl text-room-teal">Leave a note</h3>
+        </section>
+
+        <section
+          id="contact"
+          className="scroll-mt-24 border-t border-neon-cyan/20 pt-16"
+        >
+          <h2 className="mb-4 text-3xl font-bold text-neon-green md:text-4xl">Get in touch</h2>
+          <p className="mb-8 max-w-2xl text-lg text-white/80">
+            For collaboration, speaking, or project work, reach me through any of these channels or
+            send a note with the form. Messages go to quinndelafleur@gmail.com.
+          </p>
+          <div className="mb-10">
+            <ContactMethods />
+          </div>
+          <div className="rounded-lg border-2 border-neon-green bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 p-6 shadow-[0_0_24px_rgba(0,255,159,0.25)]">
+            <h3 className="mb-4 text-2xl font-bold text-neon-green">Send a message</h3>
             <ContactForm />
           </div>
         </section>
-      </ContentCard>
-    </ContentPageLayout>
+      </div>
+    </div>
   )
 }

@@ -24,14 +24,6 @@ const books: BookLink[] = [
     tilt: -1.4,
   },
   {
-    title: 'Drag',
-    href: '/drag',
-    tone: 'ink',
-    heightClass: 'h-[8.8rem] sm:h-[11rem]',
-    widthClass: 'w-7 sm:w-9',
-    tilt: 1.1,
-  },
-  {
     title: 'Portfolio',
     href: '/',
     tone: 'gold',
@@ -95,10 +87,6 @@ const isBookActive = ({
 
   if (book.href === '/about') {
     return pathname === '/about' && hash !== '#contact'
-  }
-
-  if (book.href === '/drag') {
-    return pathname === '/drag' || pathname.startsWith('/drag/')
   }
 
   if (book.href === '/') {

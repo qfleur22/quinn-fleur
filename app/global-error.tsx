@@ -2,9 +2,9 @@
 
 import { useEffect } from 'react'
 import { bodyFontClassName } from '@/app/fonts'
-import { ErrorActions } from '@/components/apothecary/error-actions'
-import { ErrorPanel } from '@/components/apothecary/error-panel'
-import { ErrorPageLayout } from '@/components/apothecary/error-page-layout'
+import { ErrorActions } from '@/components/portfolio/error-actions'
+import { ErrorPanel } from '@/components/portfolio/error-panel'
+import { ErrorPageLayout } from '@/components/portfolio/error-page-layout'
 import { getErrorContent } from '@/models/error-content'
 import './globals.css'
 

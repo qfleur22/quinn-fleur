@@ -7,23 +7,23 @@ export interface ErrorContent {
 export const errorContents = {
   '403': {
     code: '403',
-    title: 'Private room',
-    message: "You don't have access to this corner of the house.",
+    title: 'Access denied',
+    message: 'You do not have permission to view this page.',
   },
   '404': {
     code: '404',
-    title: 'Lost in the house',
-    message: "That page isn't on any shelf. Maybe it was shelved somewhere else?",
+    title: 'Page not found',
+    message: 'That URL is not on this site. Head home or go back to the last page.',
   },
   '500': {
     code: '500',
-    title: 'Something fell over',
-    message: 'An unexpected snag happened while loading this page.',
+    title: 'Something went wrong',
+    message: 'An unexpected error happened while loading this page.',
   },
   '503': {
     code: '503',
-    title: 'Room closed briefly',
-    message: "We're tidying up. Please come back in a little while.",
+    title: 'Be right back',
+    message: 'The site is temporarily unavailable. Please try again in a little while.',
   },
 } as const satisfies Record<string, ErrorContent>
 

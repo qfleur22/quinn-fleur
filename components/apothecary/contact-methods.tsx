@@ -1,4 +1,4 @@
-import { Mail, Facebook, Instagram, Github, type LucideIcon } from 'lucide-react'
+import { Mail, Github, type LucideIcon } from 'lucide-react'
 import { ContactMethod } from '@/models/contact-method'
 
 const methods: Array<ContactMethod & { icon: LucideIcon }> = [
@@ -7,18 +7,6 @@ const methods: Array<ContactMethod & { icon: LucideIcon }> = [
     handle: 'quinndelafleur@gmail.com',
     href: 'mailto:quinndelafleur@gmail.com',
     icon: Mail,
-  },
-  {
-    label: 'Facebook',
-    handle: 'quinndelafleur',
-    href: 'https://www.facebook.com/quinndelafleur/',
-    icon: Facebook,
-  },
-  {
-    label: 'Instagram',
-    handle: '@thequinntyfresh',
-    href: 'https://www.instagram.com/thequinntyfresh',
-    icon: Instagram,
   },
   {
     label: 'GitHub',
@@ -30,7 +18,7 @@ const methods: Array<ContactMethod & { icon: LucideIcon }> = [
 
 export const ContactMethods = () => {
   return (
-    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+    <ul className="mx-auto grid max-w-md grid-cols-2 gap-4">
       {methods.map((method) => {
         const Icon = method.icon
         const isExternal = method.href.startsWith('http')
