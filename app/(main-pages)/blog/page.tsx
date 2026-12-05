@@ -3,7 +3,7 @@ import { ContentCard, ContentPageLayout } from '@/components/apothecary/content-
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Writing from Quinn Fleur — coming soon.',
+  description: 'Writing from the Neuroqueer Apothecary — coming soon.',
 }
 
 export default function BlogPage() {
