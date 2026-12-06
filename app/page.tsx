@@ -1,21 +1,24 @@
 import type { Metadata } from 'next'
-import { Bookshelf } from '@/components/home/bookshelf'
-import { GalleryWall } from '@/components/home/gallery-wall'
-import { LivingRoom } from '@/components/home/living-room'
+import { Header } from '@/components/portfolio/header'
+import { Hero } from '@/components/portfolio/hero'
+import { Skills } from '@/components/portfolio/skills'
+import { Projects } from '@/components/portfolio/projects'
+import { Footer } from '@/components/portfolio/footer'
 
 export const metadata: Metadata = {
+  title: 'Quinn Fleur',
   description:
-    'Resources, tools, and peer coaching by Quinn Fleur for people living at the intersections of transness, neurodivergence, disability, hypermobility, and chronic illness.',
+    'Portfolio of Quinn Fleur — full-stack web developer crafting accessible, performant web experiences.',
 }
 
 export default function Home() {
   return (
-    <main className="wall-paper flex min-h-screen flex-col overflow-x-hidden text-black">
-      <Bookshelf />
-      <div className="flex-1">
-        <GalleryWall />
-      </div>
-      <LivingRoom />
+    <main className="min-h-screen bg-black">
+      <Header />
+      <Hero />
+      <Skills />
+      <Projects />
+      <Footer />
     </main>
   )
 }

@@ -1,0 +1,22 @@
+---
+description: Shopify purchases unlock private library pages after login
+globs: "{app/account/**,components/account/**,worker/**,data/purchasable-resources.ts,utils/account-api.ts,utils/shopify-checkout.ts}"
+alwaysApply: false
+---
+
+# Purchase Unlocks
+
+Shopify checkout happens off-site. Paid webpages live under `/account/[slug]` and stay closed unless the visitor is signed in **and** that email owns the matching purchase.
+
+## Rules
+
+- Never put paid copy, download URLs, or unlock HTML in Next.js pages. Those shells only fetch `/api/me/resources/:slug`.
+- Serve unlock content from `worker/content/library.ts` after the Worker checks the session cookie and D1 entitlements.
+- Match purchases by normalized email. Webhook `orders/paid` writes entitlements; optional Admin API sync fills gaps on `/api/me`.
+- Map Shopify variant IDs through `data/purchasable-resources.ts`. Add a catalog row, Worker copy, and checkout helper together.
+- Keep paid file links in Worker secrets (`UNLOCK_FILE_*`), not `NEXT_PUBLIC_*`.
+- Local API is `npm run dev:api` (Wrangler on :8787). `next dev` rewrites `/api/*` there.
+
+## Auth
+
+Magic-link login only. Session is an HttpOnly cookie. `AUTH_DEV_REVEAL=true` may show the link and allow `POST /api/dev/grant` locally. Never enable that in production.

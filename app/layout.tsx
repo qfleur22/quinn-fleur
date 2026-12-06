@@ -1,37 +1,18 @@
 import type { Metadata } from 'next'
-import { Inter, Fraunces, Caveat, Cormorant_Garamond } from 'next/font/google'
+import { bodyFontClassName } from '@/app/fonts'
 import './globals.css'
-
-const inter = Inter({ subsets: ['latin'] })
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-fraunces',
-})
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  variable: '--font-caveat',
-})
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-})
 
 export const metadata: Metadata = {
   title: {
-    default: 'The Neuroqueer Apothecary',
-    template: '%s · The Neuroqueer Apothecary',
+    default: 'Quinn Fleur',
+    template: '%s · Quinn Fleur',
   },
   description:
-    'Resources, tools, and peer coaching by Quinn Fleur for people living at the intersections of transness, neurodivergence, disability, hypermobility, and chronic illness.',
+    'Portfolio of Quinn Fleur — full-stack web developer crafting accessible, performant web experiences.',
   openGraph: {
-    title: 'The Neuroqueer Apothecary',
+    title: 'Quinn Fleur',
     description:
-      'Resources, tools, and peer coaching by Quinn Fleur for people living at the intersections of transness, neurodivergence, disability, hypermobility, and chronic illness.',
+      'Portfolio of Quinn Fleur — full-stack web developer crafting accessible, performant web experiences.',
     type: 'website',
   },
 }
@@ -43,7 +24,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} ${fraunces.variable} ${caveat.variable} ${cormorant.variable}`}>
+      <body className={bodyFontClassName}>
         {children}
       </body>
     </html>
