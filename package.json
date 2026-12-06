@@ -10,7 +10,7 @@
     "pages:build": "next build",
     "pages:deploy": "wrangler pages deploy out",
     "workers:deploy": "wrangler deploy",
-    "workers:upload": "wrangler versions upload",
+    "workers:upload": "wrangler versions upload --assets=./out",
     "deploy": "npm run build && npm run workers:deploy"
   },
   "dependencies": {

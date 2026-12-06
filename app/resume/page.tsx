@@ -1,16 +1,14 @@
-import { Header } from '@/components/portfolio/header'
-import { Footer } from '@/components/portfolio/footer'
-import { Briefcase, GraduationCap, Users, Code, TestTube, Accessibility, Download } from 'lucide-react'
+import { Briefcase, GraduationCap, Users, Code, TestTube, Accessibility, Download, FolderKanban } from 'lucide-react'
+import { CommunityHighlights } from '@/components/portfolio/community-highlights'
+import { PageShell } from '@/components/portfolio/page-shell'
+import { communityInvolvement } from '@/data/community'
+import { getResumeProjects } from '@/data/resume-projects'
 
 export default function ResumePage() {
   return (
-    <main className="min-h-screen bg-black">
-      <Header />
-      <div className="pt-20">
-        <ResumeContent />
-      </div>
-      <Footer />
-    </main>
+    <PageShell width="wide">
+      <ResumeContent />
+    </PageShell>
   )
 }
 
@@ -94,58 +92,41 @@ const ResumeContent = () => {
     },
   ]
 
-  const community = [
-    {
-      organization: 'Feed the Movement',
-      role: 'Organizer',
-      period: 'March 2020 - Present',
-      description: 'Work with local organizations to provide homemade meals for the houseless with dietary restrictions in mind.',
-    },
-    {
-      organization: 'Vanguard',
-      role: 'IT WILS Facilitator & OPEN Initiative Participant',
-      period: '',
-      description: 'Facilitated the Vanguard IT WILS to coordinate several events both virtual and in person. Participated with Vanguard\'s OPEN Initiative.',
-    },
-  ]
+  const resumeProjects = getResumeProjects()
 
   return (
-    <div className="py-12 bg-black">
-      <div className="container mx-auto px-4 max-w-6xl">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-gradient">
+    <>
+        <div className="page-intro mb-16">
+          <h1 className="portfolio-section-heading">
             Quinn Fleur
           </h1>
-          <p className="text-xl text-neon-cyan mb-6">
+          <p className="mb-6 text-xl text-neon-cyan">
             Full Stack Developer & DevOps Engineer
           </p>
           <a
             href="/ResumeQF.docx"
             download
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-neon-green to-neon-cyan text-black font-bold rounded-lg hover:shadow-lg hover:shadow-neon-green/50 transition-all duration-300 transform hover:scale-105"
+            className="project-visit-button"
           >
             <Download size={20} />
             Download Resume
           </a>
         </div>
 
-        {/* Summary */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-neon-green mb-6 flex items-center gap-3">
+          <h2 className="resume-section-heading">
             <Briefcase className="w-8 h-8" />
             Professional Summary
           </h2>
-          <div className="bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 border border-neon-cyan/30 rounded-lg p-6">
+          <div className="content-panel">
             <p className="text-white/90 text-lg leading-relaxed">
               Practiced front-end DevOps engineer, skilled in troubleshooting and collaboration with cross-functional teams to enhance user experience and streamline processes. Led collaboration efforts to enhance user experience, ensuring compliance with accessibility standards and drove a <span className="text-neon-green font-semibold">15% year-over-year improvement</span> in customer satisfaction ratings.
             </p>
           </div>
         </section>
 
-        {/* Skills */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-neon-green mb-6 flex items-center gap-3">
+          <h2 className="resume-section-heading">
             <Code className="w-8 h-8" />
             Technical Skills
           </h2>
@@ -153,7 +134,7 @@ const ResumeContent = () => {
             {skills.map((skillGroup) => (
               <div
                 key={skillGroup.category}
-                className="bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 border border-neon-cyan/30 rounded-lg p-6"
+                className="content-panel"
               >
                 <h3 className="text-xl font-bold text-neon-cyan mb-4 flex items-center gap-2">
                   {skillGroup.icon}
@@ -174,9 +155,8 @@ const ResumeContent = () => {
           </div>
         </section>
 
-        {/* Work History */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-neon-green mb-6 flex items-center gap-3">
+          <h2 className="resume-section-heading">
             <Briefcase className="w-8 h-8" />
             Work Experience
           </h2>
@@ -184,7 +164,7 @@ const ResumeContent = () => {
             {workHistory.map((job, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 border border-neon-cyan/30 rounded-lg p-6"
+                className="content-panel"
               >
                 <div className="mb-4">
                   <h3 className="text-2xl font-bold text-white mb-1">
@@ -213,13 +193,12 @@ const ResumeContent = () => {
           </div>
         </section>
 
-        {/* Education */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-neon-green mb-6 flex items-center gap-3">
+          <h2 className="resume-section-heading">
             <GraduationCap className="w-8 h-8" />
             Education
           </h2>
-          <div className="bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 border border-neon-cyan/30 rounded-lg p-6">
+          <div className="content-panel">
             <h3 className="text-2xl font-bold text-white mb-2">
               Bachelor of Arts in Computer Science
             </h3>
@@ -232,37 +211,65 @@ const ResumeContent = () => {
           </div>
         </section>
 
-        {/* Community Involvement */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-neon-green mb-6 flex items-center gap-3">
-            <Users className="w-8 h-8" />
+          <h2 className="resume-section-heading">
+            <FolderKanban className="h-8 w-8" />
+            Projects
+          </h2>
+          <p className="mb-6 text-white/80">
+            Selected work. See fuller case studies on the{' '}
+            <a href="/projects" className="content-link">
+              projects
+            </a>{' '}
+            page.
+          </p>
+          <ul className="space-y-6">
+            {resumeProjects.map((project) => (
+              <li key={project.slug} className="content-panel">
+                <h3 className="mb-2 text-2xl font-bold text-white">
+                  <a href={`/projects#${project.slug}`} className="content-link">
+                    {project.name}
+                  </a>
+                </h3>
+                <p className="text-white/80">{project.description}</p>
+                <p className="mt-3">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="content-link"
+                  >
+                    Visit live site
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mb-16">
+          <h2 className="resume-section-heading">
+            <Users className="h-8 w-8" />
             Community Involvement
           </h2>
           <div className="space-y-6">
-            {community.map((involvement, index) => (
-              <div
-                key={index}
-                className="bg-gradient-to-br from-neon-blue/10 to-neon-purple/10 border border-neon-cyan/30 rounded-lg p-6"
-              >
-                <h3 className="text-2xl font-bold text-white mb-1">
+            {communityInvolvement.map((involvement) => (
+              <article key={involvement.organization} className="content-panel">
+                <h3 className="mb-1 text-2xl font-bold text-white">
                   {involvement.organization}
                 </h3>
-                <p className="text-neon-cyan text-lg mb-1">
-                  {involvement.role}
-                </p>
-                {involvement.period && (
-                  <p className="text-white/60 text-sm mb-3">
-                    {involvement.period}
-                  </p>
-                )}
-                <p className="text-white/80">
-                  {involvement.description}
-                </p>
-              </div>
+                <p className="mb-1 text-lg text-neon-cyan">{involvement.role}</p>
+                {involvement.period ? (
+                  <p className="mb-3 text-sm text-white/60">{involvement.period}</p>
+                ) : null}
+                <p className="text-white/80">{involvement.description}</p>
+                {involvement.highlights ? (
+                  <CommunityHighlights highlights={involvement.highlights} />
+                ) : null}
+              </article>
             ))}
           </div>
         </section>
-      </div>
-    </div>
+    </>
   )
 }

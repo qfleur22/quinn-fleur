@@ -1,4 +1,5 @@
 export interface FeaturedProject {
+  slug: string
   name: string
   description: string
   image: string

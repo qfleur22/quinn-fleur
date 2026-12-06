@@ -1,4 +1,4 @@
-import { HangKindOption, BookingLocation } from '@/models/booking'
+import { BookingLocation, HangKindOption } from '@/models/booking'
 
 export const hangKinds: HangKindOption[] = [
   {
@@ -32,26 +32,20 @@ export const bookingDurations = [
 export const bookingLocations: BookingLocation[] = [
   {
     id: 'summit-coffee',
-    label: 'Summit Coffee',
-    detail: 'Plaza Midwood cafe — great for breakfast, coffee, or a working hang.',
+    label: 'Summit Coffee, Plaza',
+    detail: 'Preferred location.',
     hangKinds: ['breakfast', 'lunch', 'hang'],
+  },
+  {
+    id: 'quinns-house',
+    label: "Quinn's house",
+    detail: 'You know the drill.',
+    hangKinds: ['hang'],
   },
   {
     id: 'hemp-and-tea',
-    label: 'Hemp & Tea on Plaza',
-    detail: 'Tea-focused spot on Plaza Midwood for coffee, tea, or a gentle sit.',
+    label: 'Hemp and Tea, Plaza',
+    detail: 'Preferred location.',
     hangKinds: ['breakfast', 'lunch', 'hang'],
-  },
-  {
-    id: 'quinns-place',
-    label: "Quinn's place",
-    detail: 'Best for weekend hangs, dinner, or a longer session at home.',
-    hangKinds: ['hang'],
-  },
-  {
-    id: 'hatties',
-    label: "Hattie's",
-    detail: 'Weekend hang or dinner energy — easy, social, and close by.',
-    hangKinds: ['hang'],
   },
 ]

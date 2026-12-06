@@ -2,6 +2,7 @@ import { FeaturedProject } from '@/models/featured-project'
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    slug: 'neuroqueer-apothecary',
     name: 'Neuroqueer Apothecary',
     description:
       'A cozy, accessible resource hub for people at the intersections of transness, neurodivergence, disability, and chronic illness — with guides, workshops, and peer-support tools.',
@@ -23,6 +24,7 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
+    slug: 't4tclt',
     name: 'T4TCLT',
     description:
       'Community platform creating trans-centered spaces and resources in Charlotte. Facilitating multiple recurring events and connecting transgender individuals with vital support services.',
@@ -44,6 +46,7 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
+    slug: 'dbt-coping-skills',
     name: 'DBT Coping Skills',
     description:
       'Interactive web application helping users learn and practice Dialectical Behavior Therapy coping techniques for emotional regulation. Currently in development - not yet released.',
@@ -65,6 +68,7 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
+    slug: 'daily-journal',
     name: 'Daily Journal',
     description:
       'Comprehensive wellness tracking application for daily mental health and physical wellness monitoring. Features interactive check-ins, schedule management, and historical data tracking with local storage.',

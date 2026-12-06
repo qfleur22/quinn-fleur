@@ -31,7 +31,7 @@ export const Hero = () => {
         
         <div className="mt-12">
           <a
-            href="#projects"
+            href="/projects"
             className="inline-block px-8 py-4 bg-gradient-to-r from-neon-green to-neon-cyan text-black font-bold rounded-lg hover:shadow-lg hover:shadow-neon-green/50 transition-all duration-300 transform hover:scale-105"
           >
             View My Work

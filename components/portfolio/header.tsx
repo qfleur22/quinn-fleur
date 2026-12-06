@@ -10,7 +10,7 @@ export const Header = () => {
     { label: 'Home', href: '/#home' },
     { label: 'About', href: '/about' },
     { label: 'Resume', href: '/resume' },
-    { label: 'Projects', href: '/#projects' },
+    { label: 'Projects', href: '/projects' },
     { label: 'Booking', href: '/booking' },
     { label: 'Gifts', href: '/gifts' },
     { label: 'Contact', href: '/about#contact' },

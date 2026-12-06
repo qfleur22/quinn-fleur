@@ -126,7 +126,7 @@ export const GiftsQuiz = () => {
 
   if (status === 'sent') {
     return (
-      <div className="quiz-card text-center">
+      <div className="content-panel text-center">
         <h2 className="mb-3 text-3xl font-bold text-neon-green">Got it.</h2>
         <p className="text-lg text-white/80">
           I have your answers
@@ -139,7 +139,7 @@ export const GiftsQuiz = () => {
 
   return (
     <div className="space-y-8">
-      <section className="quiz-card space-y-3">
+      <section className="content-panel space-y-3">
         <h2 className="text-2xl font-bold text-neon-green">Your name</h2>
         <label className="block">
           <span className="sr-only">Name</span>
@@ -156,7 +156,7 @@ export const GiftsQuiz = () => {
       </section>
 
       {answers.name.trim() ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">Would you rather</h2>
           <p className="text-white/70">
             Pick exactly what you receive, give a general direction, or let me surprise you.
@@ -174,7 +174,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {answers.direction ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">First, what sounds good?</h2>
           <p className="text-white/70">Pick as many as you like. Matching questions unlock below.</p>
           <OptionList
@@ -192,7 +192,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.questionA ? (
-        <section className="quiz-card space-y-6">
+        <section className="content-panel space-y-6">
           <h2 className="text-2xl font-bold text-neon-green">What flavors do you love?</h2>
           <p className="text-white/70">
             Each chip cycles: green = very interested, yellow = somewhat interested, red = not
@@ -234,7 +234,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.questionB ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">How spicy do you like things?</h2>
           <div className="space-y-3">
             {spiceLevels.map((option, index) => {
@@ -276,7 +276,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.questionC ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">How sweet do you like things?</h2>
           <OptionList
             options={sweetnessLevels}
@@ -291,7 +291,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.questionD ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">Do you enjoy bitter flavors?</h2>
           <OptionList
             options={bitternessLevels}
@@ -306,7 +306,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.sectionA ? (
-        <section className="quiz-card space-y-5">
+        <section className="content-panel space-y-5">
           <h2 className="text-2xl font-bold text-neon-green">Alcohol & infusions</h2>
           <h3 className="text-lg font-semibold text-neon-cyan">Do you drink alcohol?</h3>
           <OptionList
@@ -374,7 +374,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.sectionB ? (
-        <section className="quiz-card space-y-5">
+        <section className="content-panel space-y-5">
           <h2 className="text-2xl font-bold text-neon-green">Herbal remedies & apothecary</h2>
           <OptionList
             options={herbalInterestOptions}
@@ -439,7 +439,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.sectionC ? (
-        <section className="quiz-card space-y-5">
+        <section className="content-panel space-y-5">
           <h2 className="text-2xl font-bold text-neon-green">Magic & witchy things</h2>
           <OptionList
             options={magicInterestOptions}
@@ -482,7 +482,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.sectionD ? (
-        <section className="quiz-card space-y-6">
+        <section className="content-panel space-y-6">
           <h2 className="text-2xl font-bold text-neon-green">Scents & perfume oils</h2>
           <p className="text-white/70">
             Scent-family chips cycle green / yellow / red the same way as flavors.
@@ -539,7 +539,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.sectionE ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">Food & edible gifts</h2>
           <p className="text-white/70">What sounds delicious?</p>
           <MultiChip
@@ -558,7 +558,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.sectionF ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">Gifts that keep on giving</h2>
           <OptionList
             options={perpetualKitOptions}
@@ -577,7 +577,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {hasCategories ? (
-        <section className="quiz-card space-y-5">
+        <section className="content-panel space-y-5">
           <h2 className="text-2xl font-bold text-neon-green">
             Allergies, dietary needs & sensitivities
           </h2>
@@ -617,7 +617,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {unlocks.questionE ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">Herbal consult</h2>
           <p className="text-white/70">
             If herbal remedies are on the table, mark yes for a private consult before I make
@@ -636,7 +636,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {hasCategories ? (
-        <section className="quiz-card space-y-5">
+        <section className="content-panel space-y-5">
           <h2 className="text-2xl font-bold text-neon-green">Optional taste-making</h2>
           <label className="block space-y-2">
             <span className="font-semibold text-neon-cyan">Favorite drink</span>
@@ -720,7 +720,7 @@ export const GiftsQuiz = () => {
       ) : null}
 
       {hasCategories ? (
-        <section className="quiz-card space-y-4">
+        <section className="content-panel space-y-4">
           <h2 className="text-2xl font-bold text-neon-green">Want a copy?</h2>
           <p className="text-white/70">
             Submitting sends your answers to Quinn. If you also want a copy, check the box below and

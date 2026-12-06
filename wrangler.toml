@@ -1,14 +1,16 @@
-# Next.js static export on Cloudflare Workers static assets.
+# Next.js static export on Cloudflare Workers.
 #
-# Cloudflare Workers Builds settings:
+# Cloudflare Workers Builds:
 #   Build command:    npm run build
 #   Deploy command:   npx wrangler deploy
 #   Version command:  npx wrangler versions upload
-#   Root directory:   (leave blank)
+#   Root directory:   leave blank (repo root, NOT /out)
 
 name = "quinn-fleur-portfolio"
+main = "./worker.ts"
 compatibility_date = "2024-09-23"
 
 [assets]
 directory = "./out"
+binding = "ASSETS"
 not_found_handling = "404-page"
