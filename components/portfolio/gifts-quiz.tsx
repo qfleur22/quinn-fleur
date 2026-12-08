@@ -120,7 +120,10 @@ export const GiftsQuiz = () => {
     } catch (error) {
       console.error(error)
       setStatus('error')
-      setErrorMessage('Something went wrong sending this. You can email quinndelafleur@gmail.com.')
+      const detail = error instanceof Error && error.message ? ` ${error.message}` : ''
+      setErrorMessage(
+        `Something went wrong sending this.${detail} You can email quinndelafleur@gmail.com.`,
+      )
     }
   }
 

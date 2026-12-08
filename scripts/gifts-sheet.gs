@@ -1,5 +1,5 @@
 // Deploy this as a Google Apps Script web app (Execute as: me, Who has access: Anyone).
-// Point NEXT_PUBLIC_GIFTS_SHEET_WEBHOOK at the web app URL.
+// Store the /exec URL as the Wrangler secret GIFTS_SHEET_WEBHOOK.
 
 function doPost(event) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
