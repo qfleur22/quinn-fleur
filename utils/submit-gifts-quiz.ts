@@ -1,8 +1,7 @@
 import { giftCategories, giftDirections } from '@/data/gifts-quiz'
 import { GiftsQuizAnswers } from '@/models/gifts-quiz'
+import { GiftsQuizSubmission } from '@/models/gifts-quiz-submission'
 import { formatInterestMap } from '@/utils/gifts-unlocks'
-
-const QUINN_EMAIL = 'quinndelafleur@gmail.com'
 
 const labelFor = ({ id, options }: { id: string; options: Array<{ id: string; label: string }> }) => {
   return options.find((option) => option.id === id)?.label ?? id
@@ -55,42 +54,29 @@ export const submitGiftsQuiz = async ({
   answers: GiftsQuizAnswers
 }): Promise<void> => {
   const summary = buildGiftsSummary({ answers })
-  const payload = {
+  const submission: GiftsQuizSubmission = {
+    subject: `Gift quiz from ${answers.name}`,
+    summary,
     submittedAt: new Date().toISOString(),
-    ...summary,
     raw: JSON.stringify(answers),
+    visitorCopyEmail:
+      answers.emailCopy && answers.visitorEmail ? answers.visitorEmail : undefined,
   }
 
-  const formData = new FormData()
-  Object.entries(summary).forEach(([key, value]) => {
-    formData.append(key, value)
-  })
-  formData.append('_subject', `Gift quiz from ${answers.name}`)
-  formData.append('_template', 'table')
-  formData.append('_honey', '')
-  if (answers.emailCopy && answers.visitorEmail) {
-    formData.append('_cc', answers.visitorEmail)
-  }
-
-  const emailResponse = await fetch(`https://formsubmit.co/ajax/${QUINN_EMAIL}`, {
+  const response = await fetch('/api/gifts-quiz', {
     method: 'POST',
-    headers: { Accept: 'application/json' },
-    body: formData,
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(submission),
   })
 
-  if (!emailResponse.ok) {
-    throw new Error('Unable to email the quiz answers')
-  }
+  const result = (await response.json().catch(() => {
+    return { success: false, message: 'Unable to email the quiz answers' }
+  })) as { success?: boolean; message?: string }
 
-  const sheetWebhook = process.env.NEXT_PUBLIC_GIFTS_SHEET_WEBHOOK
-  if (sheetWebhook) {
-    const sheetResponse = await fetch(sheetWebhook, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    })
-    if (!sheetResponse.ok) {
-      throw new Error('Email sent, but the spreadsheet update failed')
-    }
+  if (!response.ok || result.success !== true) {
+    throw new Error(result.message ?? 'Unable to email the quiz answers')
   }
 }
