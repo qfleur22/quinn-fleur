@@ -90,10 +90,13 @@ export const submitSiteForm = async ({
   path,
   submission,
 }: {
-  path: string
+  path?: string
   submission: GiftsQuizSubmission
 }): Promise<void> => {
   await emailQuinn({ submission })
+  if (!path) {
+    return
+  }
   try {
     await saveToSheet({ path, submission })
   } catch (error) {
