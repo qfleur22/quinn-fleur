@@ -1,3 +1,5 @@
+import { giftsSheetWebhook } from './data/constants'
+
 export interface SiteFormEnv {
   GIFTS_SHEET_WEBHOOK?: string
 }
@@ -5,8 +7,6 @@ export interface SiteFormEnv {
 interface Env extends SiteFormEnv {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
 }
-
-const QUINN_EMAIL = 'quinndelafleur@gmail.com'
 
 const jsonResponse = ({
   body,
@@ -51,66 +51,55 @@ export const handleSiteForm = async ({
   }
 
   const summary = submission.summary ?? {}
-  const emailPayload: Record<string, string> = {
-    _subject: submission.subject ?? fallbackSubject,
-    _template: 'table',
-    _captcha: 'false',
-    _url: pageUrl,
-    submittedAt: submission.submittedAt ?? new Date().toISOString(),
-    ...summary,
-  }
-  if (submission.visitorCopyEmail) {
-    emailPayload._cc = submission.visitorCopyEmail
+  const sheetWebhook = env.GIFTS_SHEET_WEBHOOK || giftsSheetWebhook
+  if (!sheetWebhook) {
+    return jsonResponse({
+      body: {
+        success: false,
+        message: 'The gift sheet webhook is not configured on the worker.',
+      },
+      status: 503,
+    })
   }
 
-  const emailResponse = await fetch(`https://formsubmit.co/ajax/${QUINN_EMAIL}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify(emailPayload),
-  })
-
-  const emailText = await emailResponse.text()
-  let emailJson: { success?: string | boolean; message?: string } | null = null
+  let sheetResponse: Response
   try {
-    emailJson = JSON.parse(emailText) as { success?: string | boolean; message?: string }
-  } catch {
-    emailJson = null
-  }
-
-  const emailOk =
-    emailResponse.status >= 200 &&
-    emailResponse.status < 400 &&
-    (emailJson ? emailJson.success === true || emailJson.success === 'true' : true)
-
-  if (!emailOk) {
-    const message =
-      emailJson?.message ??
-      'Unable to email this form. Confirm the FormSubmit activation email for quinndelafleur@gmail.com if this is the first send from this domain.'
-    return jsonResponse({ body: { success: false, message }, status: 502 })
-  }
-
-  const sheetWebhook = env.GIFTS_SHEET_WEBHOOK
-  if (sheetWebhook) {
-    const sheetResponse = await fetch(sheetWebhook, {
+    sheetResponse = await fetch(sheetWebhook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        submittedAt: submission.submittedAt,
+        submittedAt: submission.submittedAt ?? new Date().toISOString(),
+        subject: submission.subject ?? fallbackSubject,
+        visitorCopyEmail: submission.visitorCopyEmail ?? '',
+        pageUrl,
         ...summary,
-        raw: submission.raw,
+        raw: submission.raw ?? '',
       }),
+      redirect: 'manual',
+      signal: AbortSignal.timeout(15000),
     })
-    if (!sheetResponse.ok) {
-      return jsonResponse({
-        body: {
-          success: true,
-          message: 'Email sent, but the spreadsheet update failed',
-        },
-      })
-    }
+  } catch (error) {
+    const timedOut = error instanceof Error && error.name === 'TimeoutError'
+    return jsonResponse({
+      body: {
+        success: false,
+        message: timedOut
+          ? 'The spreadsheet webhook timed out.'
+          : 'Unable to reach the spreadsheet webhook.',
+      },
+      status: 502,
+    })
+  }
+
+  const sheetOk = sheetResponse.status >= 200 && sheetResponse.status < 400
+  if (!sheetOk) {
+    return jsonResponse({
+      body: {
+        success: false,
+        message: 'The spreadsheet webhook rejected this submission.',
+      },
+      status: 502,
+    })
   }
 
   return jsonResponse({ body: { success: true } })

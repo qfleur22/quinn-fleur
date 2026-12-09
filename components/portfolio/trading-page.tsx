@@ -16,6 +16,7 @@ import {
   Utensils,
 } from 'lucide-react'
 import { ChoiceGrid } from '@/components/portfolio/choice-grid'
+import { HelpListSignup } from '@/components/portfolio/help-list-signup'
 import { ContentPanel } from '@/components/portfolio/page-shell'
 import { ExpandableSection } from '@/components/portfolio/expandable-section'
 import { OptionChips } from '@/components/portfolio/multi-chip'
@@ -240,10 +241,11 @@ export const TradingPage = () => {
           <p className="mb-6 text-xl text-neon-cyan md:text-2xl">
             OR just help me out/get me something?
           </p>
-          <p className="text-lg text-white/80">
+          <p className="mb-4 text-lg text-white/80">
             If you&apos;d like to initiate a trade, click one of the tradable options here and a form
             will populate at the bottom to finalize!
           </p>
+          <HelpListSignup />
         </div>
       </section>
 
