@@ -169,18 +169,6 @@ export const littleThings: TradingChoice[] = [
   },
 ]
 
-export const exchangeKinds: TradingOfferOption[] = [
-  { id: 'household-help', label: 'Household help' },
-  { id: 'handmade-goods', label: 'Handmade goods' },
-  { id: 'herbal-botanical', label: 'Herbal or botanical creations' },
-  { id: 'food-baked', label: 'Food or baked goods' },
-  { id: 'research', label: 'Research or resource assistance' },
-  { id: 'creative', label: 'Creative collaboration' },
-  { id: 'skill-exchange', label: 'Skill exchange' },
-  { id: 'send-gift', label: 'Just want to send a gift' },
-  { id: 'something-else', label: 'Something else' },
-]
-
 export const wishlistOfferId = 'wishlist'
 export const laborOfferId = 'labor'
 

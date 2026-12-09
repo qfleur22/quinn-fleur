@@ -51,29 +51,25 @@ export const handleSiteForm = async ({
   }
 
   const summary = submission.summary ?? {}
-  const formBody = new URLSearchParams()
-  Object.entries(summary).forEach(([key, value]) => {
-    formBody.append(key, value)
-  })
-  formBody.append('_subject', submission.subject ?? fallbackSubject)
-  formBody.append('_template', 'table')
-  formBody.append('_captcha', 'false')
-  formBody.append('_honey', '')
-  formBody.append('_url', pageUrl)
-  formBody.append('submittedAt', submission.submittedAt ?? new Date().toISOString())
+  const emailPayload: Record<string, string> = {
+    _subject: submission.subject ?? fallbackSubject,
+    _template: 'table',
+    _captcha: 'false',
+    _url: pageUrl,
+    submittedAt: submission.submittedAt ?? new Date().toISOString(),
+    ...summary,
+  }
   if (submission.visitorCopyEmail) {
-    formBody.append('_cc', submission.visitorCopyEmail)
+    emailPayload._cc = submission.visitorCopyEmail
   }
 
-  const emailResponse = await fetch(`https://formsubmit.co/${QUINN_EMAIL}`, {
+  const emailResponse = await fetch(`https://formsubmit.co/ajax/${QUINN_EMAIL}`, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
+      'Content-Type': 'application/json',
       Accept: 'application/json',
-      Referer: pageUrl,
     },
-    body: formBody.toString(),
-    redirect: 'manual',
+    body: JSON.stringify(emailPayload),
   })
 
   const emailText = await emailResponse.text()
