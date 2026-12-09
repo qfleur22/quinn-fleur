@@ -83,6 +83,7 @@ export const TradingPage = () => {
   const [laborTaskIds, setLaborTaskIds] = useState<string[]>([])
   const [wishlistItemIds, setWishlistItemIds] = useState<string[]>([])
   const [intent, setIntent] = useState<TradingIntent | ''>('')
+  const [joinHelpList, setJoinHelpList] = useState(false)
   const [notes, setNotes] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
@@ -186,6 +187,7 @@ export const TradingPage = () => {
               })
               .join(', '),
             Intent: intent,
+            'Join help list': joinHelpList ? 'Yes' : 'No',
             Notes: notes.trim(),
           },
           raw: JSON.stringify({
@@ -196,6 +198,7 @@ export const TradingPage = () => {
             laborTaskIds,
             wishlistItemIds,
             intent,
+            joinHelpList,
             notes,
           }),
         },
@@ -680,6 +683,17 @@ export const TradingPage = () => {
                 setNotes(event.target.value)
               }}
             />
+          </label>
+          <label className="flex cursor-pointer items-start gap-3 text-white/85">
+            <input
+              type="checkbox"
+              className="mt-1 h-4 w-4 accent-neon-green"
+              checked={joinHelpList}
+              onChange={(event) => {
+                setJoinHelpList(event.target.checked)
+              }}
+            />
+            <span>Join the email list for updates when quinn needs help!</span>
           </label>
           {status === 'error' ? <p className="text-sm text-red-300">{errorMessage}</p> : null}
           <div className="flex justify-center pt-2">

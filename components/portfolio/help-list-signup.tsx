@@ -1,9 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { submitSiteForm } from '@/utils/submit-site-form'
-
-const helpListName = 'Updates when Quinn needs help'
+import { subscribeHelpList } from '@/utils/subscribe-help-list'
 
 export const HelpListSignup = () => {
   const [email, setEmail] = useState('')
@@ -20,17 +18,7 @@ export const HelpListSignup = () => {
     setStatus('sending')
     setErrorMessage('')
     try {
-      await submitSiteForm({
-        submission: {
-          subject: `Help list signup from ${email.trim()}`,
-          submittedAt: new Date().toISOString(),
-          summary: {
-            Email: email.trim(),
-            List: helpListName,
-          },
-          raw: '',
-        },
-      })
+      await subscribeHelpList({ email: email.trim() })
       setStatus('sent')
     } catch (error) {
       console.error(error)
