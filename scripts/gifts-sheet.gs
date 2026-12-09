@@ -1,8 +1,34 @@
-// Deploy this as a Google Apps Script web app (Execute as: me, Who has access: Anyone).
-// Store the /exec URL as the Wrangler secret GIFTS_SHEET_WEBHOOK.
+// If this script was created from script.google.com (standalone), paste the
+// spreadsheet ID from the sheet URL:
+//   https://docs.google.com/spreadsheets/d/THIS_PART/edit
+// If the script was opened from the sheet (Extensions → Apps Script), leave this blank.
+const SPREADSHEET_ID = ''
+
+function getTargetSheet() {
+  const active = SpreadsheetApp.getActiveSpreadsheet()
+  const spreadsheet = active
+    ? active
+    : SPREADSHEET_ID
+      ? SpreadsheetApp.openById(SPREADSHEET_ID)
+      : null
+
+  if (!spreadsheet) {
+    throw new Error(
+      'No spreadsheet attached. Paste the ID from the Google Sheet URL into SPREADSHEET_ID, then Deploy → New version.',
+    )
+  }
+
+  return spreadsheet.getSheets()[0]
+}
+
+function doGet() {
+  return ContentService.createTextOutput(
+    JSON.stringify({ ok: true, message: 'Gift quiz webhook is live. POST JSON to this URL.' })
+  ).setMimeType(ContentService.MimeType.JSON)
+}
 
 function doPost(event) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
+  const sheet = getTargetSheet()
   const payload = JSON.parse(event.postData.contents)
   const headers = Object.keys(payload)
 

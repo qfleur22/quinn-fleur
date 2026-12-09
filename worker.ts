@@ -1,10 +1,12 @@
-interface Env {
-  ASSETS: { fetch: (request: Request) => Promise<Response> }
+export interface SiteFormEnv {
   GIFTS_SHEET_WEBHOOK?: string
 }
 
+interface Env extends SiteFormEnv {
+  ASSETS: { fetch: (request: Request) => Promise<Response> }
+}
+
 const QUINN_EMAIL = 'quinndelafleur@gmail.com'
-const GIFTS_PAGE_URL = 'https://quinnfleur.com/gifts'
 
 const jsonResponse = ({
   body,
@@ -19,12 +21,16 @@ const jsonResponse = ({
   })
 }
 
-const handleGiftsQuiz = async ({
+export const handleSiteForm = async ({
   request,
   env,
+  pageUrl,
+  fallbackSubject,
 }: {
   request: Request
-  env: Env
+  env: SiteFormEnv
+  pageUrl: string
+  fallbackSubject: string
 }): Promise<Response> => {
   if (request.method !== 'POST') {
     return jsonResponse({ body: { success: false, message: 'Method not allowed' }, status: 405 })
@@ -41,7 +47,7 @@ const handleGiftsQuiz = async ({
   try {
     submission = (await request.json()) as typeof submission
   } catch {
-    return jsonResponse({ body: { success: false, message: 'Invalid quiz payload' }, status: 400 })
+    return jsonResponse({ body: { success: false, message: 'Invalid form payload' }, status: 400 })
   }
 
   const summary = submission.summary ?? {}
@@ -49,11 +55,11 @@ const handleGiftsQuiz = async ({
   Object.entries(summary).forEach(([key, value]) => {
     formBody.append(key, value)
   })
-  formBody.append('_subject', submission.subject ?? 'Gift quiz')
+  formBody.append('_subject', submission.subject ?? fallbackSubject)
   formBody.append('_template', 'table')
   formBody.append('_captcha', 'false')
   formBody.append('_honey', '')
-  formBody.append('_url', GIFTS_PAGE_URL)
+  formBody.append('_url', pageUrl)
   formBody.append('submittedAt', submission.submittedAt ?? new Date().toISOString())
   if (submission.visitorCopyEmail) {
     formBody.append('_cc', submission.visitorCopyEmail)
@@ -64,7 +70,7 @@ const handleGiftsQuiz = async ({
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
       Accept: 'application/json',
-      Referer: GIFTS_PAGE_URL,
+      Referer: pageUrl,
     },
     body: formBody.toString(),
     redirect: 'manual',
@@ -81,14 +87,12 @@ const handleGiftsQuiz = async ({
   const emailOk =
     emailResponse.status >= 200 &&
     emailResponse.status < 400 &&
-    (emailJson
-      ? emailJson.success === true || emailJson.success === 'true'
-      : true)
+    (emailJson ? emailJson.success === true || emailJson.success === 'true' : true)
 
   if (!emailOk) {
     const message =
       emailJson?.message ??
-      'Unable to email the quiz answers. Confirm the FormSubmit activation email for quinndelafleur@gmail.com if this is the first send from this domain.'
+      'Unable to email this form. Confirm the FormSubmit activation email for quinndelafleur@gmail.com if this is the first send from this domain.'
     return jsonResponse({ body: { success: false, message }, status: 502 })
   }
 
@@ -119,8 +123,22 @@ const handleGiftsQuiz = async ({
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
-    if (url.pathname === '/api/gifts-quiz') {
-      return handleGiftsQuiz({ request, env })
+    const pathname = url.pathname.replace(/\/+$/, '') || '/'
+    if (pathname === '/api/gifts-quiz') {
+      return handleSiteForm({
+        request,
+        env,
+        pageUrl: 'https://quinnfleur.com/gifts',
+        fallbackSubject: 'Gift quiz',
+      })
+    }
+    if (pathname === '/api/trading') {
+      return handleSiteForm({
+        request,
+        env,
+        pageUrl: 'https://quinnfleur.com/trading',
+        fallbackSubject: 'Trading with Quinn',
+      })
     }
 
     return env.ASSETS.fetch(request)

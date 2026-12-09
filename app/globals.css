@@ -170,6 +170,54 @@
     @apply w-full rounded-lg border border-neon-cyan/30 bg-black/50 px-3 py-2 text-white outline-none ring-neon-cyan placeholder:text-white/40 focus:ring-2;
   }
 
+  .trading-hero {
+    @apply grid items-center gap-8 md:grid-cols-[minmax(0,16rem)_1fr];
+  }
+
+  .trading-portrait-wrap {
+    @apply relative mx-auto aspect-[3/4] w-full max-w-xs overflow-hidden rounded-lg border border-neon-cyan/30 md:mx-0;
+  }
+
+  .choice-grid {
+    @apply grid grid-cols-2 gap-3 sm:grid-cols-3;
+  }
+
+  .choice-tile {
+    @apply flex h-full w-full flex-col items-center gap-2 rounded-lg border border-neon-cyan/30 bg-black/40 px-3 py-4 text-center transition hover:border-neon-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan;
+  }
+
+  .choice-tile-selected {
+    @apply border-neon-green bg-neon-green/15;
+  }
+
+  .choice-tile-icon {
+    @apply flex h-10 w-10 items-center justify-center;
+  }
+
+  .choice-tile-label {
+    @apply font-semibold text-white;
+  }
+
+  .choice-tile-note {
+    @apply text-sm text-white/65;
+  }
+
+  .expandable-section {
+    @apply rounded-lg border border-neon-cyan/20 bg-black/30;
+  }
+
+  .expandable-summary {
+    @apply cursor-pointer list-none px-4 py-3 font-semibold text-neon-green marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan;
+  }
+
+  .expandable-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .expandable-body {
+    @apply border-t border-neon-cyan/20 px-4 py-4;
+  }
+
   /* Apothecary styles — see also css/apothecary.css */
   .wall-paper {
     background-color: #e8dcc8;

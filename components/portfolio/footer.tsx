@@ -25,7 +25,7 @@ export const Footer = () => {
         </div>
 
         <div className="mt-12 pt-8 border-t border-neon-cyan/20 text-center text-white/50 text-sm">
-          <p>© {new Date().getFullYear()} Quinn Fleur. All rights reserved.</p>
+          <p>© 2026 Quinn Fleur. All rights reserved.</p>
           <p className="mt-2">Built with Next.js, TypeScript, and Tailwind CSS</p>
         </div>
       </div>

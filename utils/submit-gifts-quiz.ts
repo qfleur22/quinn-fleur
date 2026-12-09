@@ -2,6 +2,7 @@ import { giftCategories, giftDirections } from '@/data/gifts-quiz'
 import { GiftsQuizAnswers } from '@/models/gifts-quiz'
 import { GiftsQuizSubmission } from '@/models/gifts-quiz-submission'
 import { formatInterestMap } from '@/utils/gifts-unlocks'
+import { submitSiteForm } from '@/utils/submit-site-form'
 
 const labelFor = ({ id, options }: { id: string; options: Array<{ id: string; label: string }> }) => {
   return options.find((option) => option.id === id)?.label ?? id
@@ -63,20 +64,5 @@ export const submitGiftsQuiz = async ({
       answers.emailCopy && answers.visitorEmail ? answers.visitorEmail : undefined,
   }
 
-  const response = await fetch('/api/gifts-quiz', {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(submission),
-  })
-
-  const result = (await response.json().catch(() => {
-    return { success: false, message: 'Unable to email the quiz answers' }
-  })) as { success?: boolean; message?: string }
-
-  if (!response.ok || result.success !== true) {
-    throw new Error(result.message ?? 'Unable to email the quiz answers')
-  }
+  await submitSiteForm({ path: '/api/gifts-quiz', submission })
 }

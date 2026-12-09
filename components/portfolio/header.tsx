@@ -13,6 +13,7 @@ export const Header = () => {
     { label: 'Projects', href: '/projects' },
     { label: 'Booking', href: '/booking' },
     { label: 'Gifts', href: '/gifts' },
+    { label: 'Trading', href: '/trading' },
     { label: 'Contact', href: '/about#contact' },
   ]
 
