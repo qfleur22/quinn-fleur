@@ -12,9 +12,9 @@ export default function GiftsPage() {
   return (
     <PageShell>
       <PageIntro title="Gifts from Quinn">
-        Tis&apos; the season! Want to exchange gifts? I&apos;d love to make something for you. Start
-        with your name, then pick a direction. Each category unlocks the matching questions. Answers
-        go to quinndelafleur@gmail.com and into the gift sheet.
+        Tis the season! Want to exchange gifts? I would love to make something for you. Start with
+        your name, then pick a direction. Each category unlocks the matching questions. Answers go
+        to Quinn and into the gift sheet.
         <br />
         If anything is overwhelming, leave it blank. Share what you can and Quinn will handle the
         rest.

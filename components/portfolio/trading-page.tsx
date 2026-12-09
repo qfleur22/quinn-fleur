@@ -22,7 +22,6 @@ import { OptionChips } from '@/components/portfolio/multi-chip'
 import { SuggestedLinks } from '@/components/portfolio/suggested-links'
 import { giftCategories } from '@/data/gifts-quiz'
 import {
-  exchangeKinds,
   gaiwanLinks,
   laborOfferId,
   laborTasks,
@@ -83,7 +82,6 @@ export const TradingPage = () => {
   const [laborTaskIds, setLaborTaskIds] = useState<string[]>([])
   const [wishlistItemIds, setWishlistItemIds] = useState<string[]>([])
   const [intent, setIntent] = useState<TradingIntent | ''>('')
-  const [exchangeKindIds, setExchangeKindIds] = useState<string[]>([])
   const [notes, setNotes] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
@@ -165,11 +163,6 @@ export const TradingPage = () => {
     const giftLabels = giftInterests.map((id) => {
       return giftCategories.find((category) => category.id === id)?.label ?? id
     })
-    const exchangeLabel = exchangeKindIds
-      .map((id) => {
-        return exchangeKinds.find((kind) => kind.id === id)?.label ?? id
-      })
-      .join(', ')
 
     try {
       await submitTradingForm({
@@ -192,7 +185,6 @@ export const TradingPage = () => {
               })
               .join(', '),
             Intent: intent,
-            'Kind of exchange': exchangeLabel,
             Notes: notes.trim(),
           },
           raw: JSON.stringify({
@@ -203,7 +195,6 @@ export const TradingPage = () => {
             laborTaskIds,
             wishlistItemIds,
             intent,
-            exchangeKindIds,
             notes,
           }),
         },
@@ -616,6 +607,12 @@ export const TradingPage = () => {
               }}
             />
           </fieldset>
+          <p className="text-sm text-white/70">
+            Not sure what you want or want to send me your preferences?{' '}
+            <a href="/gifts" className="content-link">
+              Take my gift creation quiz!
+            </a>
+          </p>
           <fieldset>
             <legend className="mb-2 text-sm uppercase tracking-wide text-neon-cyan">
               What can you offer?
@@ -670,18 +667,6 @@ export const TradingPage = () => {
                 )
               })}
             </div>
-          </fieldset>
-          <fieldset>
-            <legend className="mb-2 text-sm uppercase tracking-wide text-neon-cyan">
-              Kind of exchange
-            </legend>
-            <OptionChips
-              options={exchangeKinds}
-              selectedIds={exchangeKindIds}
-              onChange={({ selectedIds }) => {
-                setExchangeKindIds(selectedIds)
-              }}
-            />
           </fieldset>
           <label className="block">
             <span className="mb-1.5 block text-sm uppercase tracking-wide text-neon-cyan">Notes</span>

@@ -23,8 +23,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={bodyFontClassName}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={bodyFontClassName} suppressHydrationWarning>
         {children}
       </body>
     </html>
