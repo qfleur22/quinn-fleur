@@ -3,6 +3,7 @@
 //   https://docs.google.com/spreadsheets/d/THIS_PART/edit
 // If the script was opened from the sheet (Extensions → Apps Script), leave this blank.
 const SPREADSHEET_ID = ''
+const QUINN_EMAIL = 'quinndelafleur@gmail.com'
 
 function getTargetSheet() {
   const active = SpreadsheetApp.getActiveSpreadsheet()
@@ -19,6 +20,23 @@ function getTargetSheet() {
   }
 
   return spreadsheet.getSheets()[0]
+}
+
+function formatEmailBody(params) {
+  const payload = params.payload
+  const skip = { raw: true, visitorCopyEmail: true, subject: true, pageUrl: true }
+  return Object.keys(payload)
+    .filter(function (key) {
+      return !skip[key] && payload[key] !== '' && payload[key] != null
+    })
+    .map(function (key) {
+      const value = payload[key]
+      if (typeof value === 'object') {
+        return key + ': ' + JSON.stringify(value)
+      }
+      return key + ': ' + value
+    })
+    .join('\n')
 }
 
 function doGet() {
@@ -44,6 +62,22 @@ function doPost(event) {
     return value
   })
   sheet.appendRow(row)
+
+  const body = formatEmailBody({ payload: payload })
+  const subject = payload.subject || 'Gift quiz'
+  MailApp.sendEmail({
+    to: QUINN_EMAIL,
+    subject: subject,
+    body: body,
+  })
+
+  if (payload.visitorCopyEmail) {
+    MailApp.sendEmail({
+      to: payload.visitorCopyEmail,
+      subject: 'Copy of your gift quiz for Quinn',
+      body: body,
+    })
+  }
 
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
     ContentService.MimeType.JSON

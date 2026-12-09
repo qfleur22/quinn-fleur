@@ -207,11 +207,27 @@
   }
 
   .expandable-summary {
-    @apply cursor-pointer list-none px-4 py-3 font-semibold text-neon-green marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan;
+    @apply relative cursor-pointer list-none py-3 pl-4 pr-12 font-semibold text-neon-green marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-cyan;
   }
 
   .expandable-summary::-webkit-details-marker {
     display: none;
+  }
+
+  .expandable-toggle {
+    @apply pointer-events-none absolute right-3 top-3 h-5 w-5 text-neon-green;
+  }
+
+  .expandable-toggle-minus {
+    @apply hidden;
+  }
+
+  .expandable-section[open] .expandable-toggle-plus {
+    @apply hidden;
+  }
+
+  .expandable-section[open] .expandable-toggle-minus {
+    @apply block;
   }
 
   .expandable-body {

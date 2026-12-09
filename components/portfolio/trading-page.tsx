@@ -16,6 +16,7 @@ import {
   Utensils,
 } from 'lucide-react'
 import { ChoiceGrid } from '@/components/portfolio/choice-grid'
+import { HelpListSignup } from '@/components/portfolio/help-list-signup'
 import { ContentPanel } from '@/components/portfolio/page-shell'
 import { ExpandableSection } from '@/components/portfolio/expandable-section'
 import { OptionChips } from '@/components/portfolio/multi-chip'
@@ -82,6 +83,7 @@ export const TradingPage = () => {
   const [laborTaskIds, setLaborTaskIds] = useState<string[]>([])
   const [wishlistItemIds, setWishlistItemIds] = useState<string[]>([])
   const [intent, setIntent] = useState<TradingIntent | ''>('')
+  const [joinHelpList, setJoinHelpList] = useState(false)
   const [notes, setNotes] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
@@ -185,6 +187,7 @@ export const TradingPage = () => {
               })
               .join(', '),
             Intent: intent,
+            'Join help list': joinHelpList ? 'Yes' : 'No',
             Notes: notes.trim(),
           },
           raw: JSON.stringify({
@@ -195,6 +198,7 @@ export const TradingPage = () => {
             laborTaskIds,
             wishlistItemIds,
             intent,
+            joinHelpList,
             notes,
           }),
         },
@@ -240,10 +244,11 @@ export const TradingPage = () => {
           <p className="mb-6 text-xl text-neon-cyan md:text-2xl">
             OR just help me out/get me something?
           </p>
-          <p className="text-lg text-white/80">
+          <p className="mb-4 text-lg text-white/80">
             If you&apos;d like to initiate a trade, click one of the tradable options here and a form
             will populate at the bottom to finalize!
           </p>
+          <HelpListSignup />
         </div>
       </section>
 
@@ -678,6 +683,17 @@ export const TradingPage = () => {
                 setNotes(event.target.value)
               }}
             />
+          </label>
+          <label className="flex cursor-pointer items-start gap-3 text-white/85">
+            <input
+              type="checkbox"
+              className="mt-1 h-4 w-4 accent-neon-green"
+              checked={joinHelpList}
+              onChange={(event) => {
+                setJoinHelpList(event.target.checked)
+              }}
+            />
+            <span>Join the email list for updates when quinn needs help!</span>
           </label>
           {status === 'error' ? <p className="text-sm text-red-300">{errorMessage}</p> : null}
           <div className="flex justify-center pt-2">

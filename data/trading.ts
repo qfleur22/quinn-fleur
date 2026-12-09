@@ -82,6 +82,7 @@ export const gaiwanLinks: TradingLink[] = [
   {
     label: 'Yue kiln celadon easy gaiwan',
     url: 'https://yunnansourcing.com/collections/gaiwans/products/yue-kiln-celadon-easy-gaiwan',
+    note: '$22 gaiwan from Yunnan Sourcing',
   },
 ]
 
@@ -89,6 +90,7 @@ export const trayLinks: TradingLink[] = [
   {
     label: 'Simple plastic and bamboo tea tray',
     url: 'https://teaware.house/products/simple-plastic-and-bamboo-tea-tray-white-copy?_pos=4&_sid=b6e703a30&_ss=r',
+    note: '$13 from Teaware House',
   },
   {
     label: 'Playing Guqin chestnut chaban, medium',
@@ -100,18 +102,22 @@ export const teaPetLinks: TradingLink[] = [
   {
     label: 'Rat tea pet',
     url: 'https://jessesteahouse.com/en-us/products/rat-tea-pet',
+    note: '$13 from Jesse\'s Tea House',
   },
   {
-    label: 'Round dog tea pet',
+    label: 'Round Shiba Inu tea pet',
     url: 'https://jessesteahouse.com/en-us/products/round-dog-tea-pet',
+    note: '$13 from Jesse\'s Tea House',
   },
   {
     label: 'Corgi tea pet',
     url: 'https://jessesteahouse.com/en-us/products/corgi-tea-pet',
+    note: '$13 from Jesse\'s Tea House',
   },
   {
     label: 'Articulated porcelain dragon tea pet',
     url: 'https://jessesteahouse.com/en-us/products/articulated-porcelain-dragon-tea-pet?variant=48248336449761',
+    note: '$38 from Jesse\'s Tea House',
   },
   {
     label: 'Chubby mouse tea pet',
@@ -133,6 +139,7 @@ export const travelSetLinks: TradingLink[] = [
   {
     label: 'Lavender mist crystalline travel tea set',
     url: 'https://yunnansourcing.com/collections/gaiwans/products/lavender-mist-crystalline-ceramic-travel-tea-set',
+    note: '$48 from Yunnan Sourcing',
   },
 ]
 
