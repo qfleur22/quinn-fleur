@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { GiftsQuiz } from '@/components/portfolio/gifts-quiz'
+import { GiftsQuizLoader } from '@/components/portfolio/gifts-quiz-loader'
 import { PageIntro, PageShell } from '@/components/portfolio/page-shell'
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function GiftsPage() {
         If anything is overwhelming, leave it blank. Share what you can and Quinn will handle the
         rest.
       </PageIntro>
-      <GiftsQuiz />
+      <GiftsQuizLoader />
     </PageShell>
   )
 }

@@ -52,7 +52,9 @@ const spiceAccent = [
 const spiceDots = ['#4ade80', '#fde047', '#fb923c', '#f87171', '#b91c1c']
 
 export const GiftsQuiz = () => {
-  const [answers, setAnswers] = useState<GiftsQuizAnswers>(emptyGiftsAnswers)
+  const [answers, setAnswers] = useState<GiftsQuizAnswers>(() => {
+    return emptyGiftsAnswers()
+  })
   const [helpId, setHelpId] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
