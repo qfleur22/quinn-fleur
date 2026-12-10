@@ -138,12 +138,19 @@ export const handleSiteForm = async ({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          submittedAt: submission.submittedAt ?? new Date().toISOString(),
+          form: fallbackSubject,
           subject: submission.subject ?? fallbackSubject,
-          visitorCopyEmail: submission.visitorCopyEmail ?? '',
           pageUrl,
-          ...summary,
-          raw: submission.raw ?? '',
+          visitorCopyEmail: submission.visitorCopyEmail ?? '',
+          formFields: [
+            {
+              field: 'Submitted at',
+              value: submission.submittedAt ?? new Date().toISOString(),
+            },
+            ...Object.entries(summary).map(([field, value]) => {
+              return { field, value }
+            }),
+          ],
         }),
         redirect: 'manual',
         signal: AbortSignal.timeout(15000),
