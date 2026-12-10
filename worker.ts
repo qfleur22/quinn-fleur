@@ -1,4 +1,4 @@
-import { giftsSheetWebhook } from './data/constants'
+import { giftsSheetWebhook, quinnEmail } from './data/constants'
 
 export interface SiteFormEnv {
   GIFTS_SHEET_WEBHOOK?: string
@@ -53,55 +53,104 @@ export const handleSiteForm = async ({
   }
 
   const summary = submission.summary ?? {}
-  const sheetWebhook = env.GIFTS_SHEET_WEBHOOK || giftsSheetWebhook
-  if (!sheetWebhook) {
-    return jsonResponse({
-      body: {
-        success: false,
-        message: 'The gift sheet webhook is not configured on the worker.',
-      },
-      status: 503,
-    })
-  }
+  const filledFields = Object.entries(summary).filter(([, value]) => {
+    return value.trim() !== ''
+  })
 
-  let sheetResponse: Response
+  const formBody = new URLSearchParams()
+  formBody.set('_subject', submission.subject ?? fallbackSubject)
+  formBody.set('_template', 'table')
+  formBody.set('_captcha', 'false')
+  formBody.set('_url', pageUrl)
+  formBody.set('submittedAt', submission.submittedAt ?? new Date().toISOString())
+  if (submission.visitorCopyEmail) {
+    formBody.set('_cc', submission.visitorCopyEmail)
+  }
+  filledFields.forEach(([key, value]) => {
+    formBody.set(key, value)
+  })
+
+  const emailResponse = await fetch(`https://formsubmit.co/ajax/${quinnEmail}`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+    },
+    body: formBody,
+    signal: AbortSignal.timeout(12000),
+  })
+  const emailText = await emailResponse.text()
+  let emailJson: { success?: boolean | string; message?: string } | null = null
   try {
-    sheetResponse = await fetch(sheetWebhook, {
+    emailJson = JSON.parse(emailText) as { success?: boolean | string; message?: string }
+  } catch {
+    emailJson = null
+  }
+  const emailOk =
+    emailResponse.status >= 200 &&
+    emailResponse.status < 400 &&
+    (emailJson ? emailJson.success === true || emailJson.success === 'true' : true)
+
+  if (!emailOk && env.BREVO_API_KEY) {
+    const textContent = filledFields
+      .map(([key, value]) => {
+        return `${key}: ${value}`
+      })
+      .join('\n')
+    const brevoMail = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'api-key': env.BREVO_API_KEY,
+      },
       body: JSON.stringify({
-        submittedAt: submission.submittedAt ?? new Date().toISOString(),
+        sender: { name: 'quinnfleur.com', email: quinnEmail },
+        to: [{ email: quinnEmail }],
         subject: submission.subject ?? fallbackSubject,
-        visitorCopyEmail: submission.visitorCopyEmail ?? '',
-        pageUrl,
-        ...summary,
-        raw: submission.raw ?? '',
+        textContent,
       }),
-      redirect: 'manual',
-      signal: AbortSignal.timeout(15000),
     })
-  } catch (error) {
-    const timedOut = error instanceof Error && error.name === 'TimeoutError'
+    if (!brevoMail.ok) {
+      return jsonResponse({
+        body: {
+          success: false,
+          message: emailJson?.message ?? 'Unable to email this form.',
+        },
+        status: 502,
+      })
+    }
+  } else if (!emailOk) {
     return jsonResponse({
       body: {
         success: false,
-        message: timedOut
-          ? 'The spreadsheet webhook timed out.'
-          : 'Unable to reach the spreadsheet webhook.',
+        message:
+          emailJson?.message ??
+          'Unable to email this form. Confirm the FormSubmit activation email for quinndelafleur@gmail.com if this is the first send from this domain.',
       },
       status: 502,
     })
   }
 
-  const sheetOk = sheetResponse.status >= 200 && sheetResponse.status < 400
-  if (!sheetOk) {
-    return jsonResponse({
-      body: {
-        success: false,
-        message: 'The spreadsheet webhook rejected this submission.',
-      },
-      status: 502,
-    })
+  const sheetWebhook = env.GIFTS_SHEET_WEBHOOK || giftsSheetWebhook
+  if (sheetWebhook) {
+    try {
+      await fetch(sheetWebhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          submittedAt: submission.submittedAt ?? new Date().toISOString(),
+          subject: submission.subject ?? fallbackSubject,
+          visitorCopyEmail: submission.visitorCopyEmail ?? '',
+          pageUrl,
+          ...summary,
+          raw: submission.raw ?? '',
+        }),
+        redirect: 'manual',
+        signal: AbortSignal.timeout(15000),
+      })
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   return jsonResponse({ body: { success: true } })
