@@ -5,7 +5,56 @@
 const SPREADSHEET_ID = ''
 const QUINN_EMAIL = 'quinndelafleur@gmail.com'
 
-function getTargetSheet() {
+const GIFT_HEADERS = [
+  'Submitted at',
+  'Name',
+  'Direction',
+  'Categories',
+  'Flavors',
+  'Spice level',
+  'Favorite peppers',
+  'Sweetness',
+  'Bitterness',
+  'Drinks alcohol',
+  'Alcohol interests',
+  'Preferred alcohol',
+  'Alcohol gift style',
+  'Herbal interest',
+  'Herbal preparations',
+  'Herbal intentions',
+  'Magic interest',
+  'Magic intentions',
+  'Magic gifts',
+  'Scent families',
+  'Scent moods',
+  'Scent strength',
+  'Food sounds good',
+  'Perpetual kits',
+  'Dietary needs',
+  'Avoid ingredients',
+  'Herbal consult',
+  'Favorite drink',
+  'Favorite dessert',
+  'Flavor combo',
+  'Loved plants',
+  'Gift vibe',
+  'Email a copy to visitor',
+]
+
+const TRADING_HEADERS = [
+  'Submitted at',
+  'Name',
+  'Email',
+  'Interested in from Quinn',
+  'Can offer',
+  'Labor picks',
+  'Wishlist picks',
+  'Intent',
+  'Join help list',
+  'Notes',
+]
+
+function getSpreadsheet() {
   const active = SpreadsheetApp.getActiveSpreadsheet()
   const spreadsheet = active
     ? active
@@ -19,22 +68,117 @@ function getTargetSheet() {
     )
   }
 
-  return spreadsheet.getSheets()[0]
+  return spreadsheet
 }
 
-function formatEmailBody(params) {
-  const payload = params.payload
-  const skip = { raw: true, visitorCopyEmail: true, subject: true, pageUrl: true }
+function sheetNameForPayload(payload) {
+  const form = String(payload.form || payload.pageUrl || payload.subject || '')
+  if (form.toLowerCase().indexOf('trad') !== -1) {
+    return 'Trading'
+  }
+  return 'Gifts'
+}
+
+function expectedHeadersForSheet(sheetName) {
+  if (sheetName === 'Trading') {
+    return TRADING_HEADERS.slice()
+  }
+  return GIFT_HEADERS.slice()
+}
+
+function getOrCreateSheet(spreadsheet, sheetName) {
+  let sheet = spreadsheet.getSheetByName(sheetName)
+  if (!sheet) {
+    sheet = spreadsheet.insertSheet(sheetName)
+  }
+  return sheet
+}
+
+function readHeaderRow(sheet) {
+  if (sheet.getLastRow() === 0 || sheet.getLastColumn() === 0) {
+    return []
+  }
+  return sheet
+    .getRange(1, 1, 1, sheet.getLastColumn())
+    .getValues()[0]
+    .map(function (cell) {
+      return String(cell || '').trim()
+    })
+    .filter(function (cell) {
+      return cell !== ''
+    })
+}
+
+function ensureHeaderRow(sheet, preferredHeaders, incomingFields) {
+  var headers = readHeaderRow(sheet)
+  if (headers.length === 0) {
+    headers = preferredHeaders.slice()
+    incomingFields.forEach(function (field) {
+      if (headers.indexOf(field) === -1) {
+        headers.push(field)
+      }
+    })
+    sheet.getRange(1, 1, 1, headers.length).setValues([headers])
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold')
+    sheet.setFrozenRows(1)
+    return headers
+  }
+
+  incomingFields.forEach(function (field) {
+    if (headers.indexOf(field) === -1) {
+      headers.push(field)
+      sheet.getRange(1, headers.length).setValue(field)
+      sheet.getRange(1, headers.length).setFontWeight('bold')
+    }
+  })
+  return headers
+}
+
+function cellValue(value) {
+  if (value == null) {
+    return ''
+  }
+  if (typeof value === 'object') {
+    return JSON.stringify(value)
+  }
+  return value
+}
+
+function fieldsFromPayload(payload) {
+  if (payload.formFields && payload.formFields.length) {
+    return payload.formFields.map(function (item) {
+      return {
+        field: String(item.field || ''),
+        value: cellValue(item.value),
+      }
+    }).filter(function (item) {
+      return item.field !== ''
+    })
+  }
+
+  const skip = {
+    formFields: true,
+    raw: true,
+    form: true,
+    subject: true,
+    pageUrl: true,
+  }
   return Object.keys(payload)
     .filter(function (key) {
-      return !skip[key] && payload[key] !== '' && payload[key] != null
+      return !skip[key]
     })
     .map(function (key) {
-      const value = payload[key]
-      if (typeof value === 'object') {
-        return key + ': ' + JSON.stringify(value)
-      }
-      return key + ': ' + value
+      return { field: key, value: cellValue(payload[key]) }
+    })
+}
+
+function formatEmailBody(fields) {
+  return fields
+    .filter(function (item) {
+      return item.value !== ''
+    })
+    .map(function (item) {
+      return item.field + ': ' + item.value
     })
     .join('\n')
 }
@@ -46,25 +190,31 @@ function doGet() {
 }
 
 function doPost(event) {
-  const sheet = getTargetSheet()
   const payload = JSON.parse(event.postData.contents)
-  const headers = Object.keys(payload)
+  const spreadsheet = getSpreadsheet()
+  const tabName = sheetNameForPayload(payload)
+  const sheet = getOrCreateSheet(spreadsheet, tabName)
+  const incoming = fieldsFromPayload(payload)
+  const headers = ensureHeaderRow(
+    sheet,
+    expectedHeadersForSheet(tabName),
+    incoming.map(function (item) {
+      return item.field
+    }),
+  )
 
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(headers)
-  }
+  const byField = {}
+  incoming.forEach(function (item) {
+    byField[item.field] = item.value
+  })
 
   const row = headers.map(function (header) {
-    const value = payload[header]
-    if (typeof value === 'object') {
-      return JSON.stringify(value)
-    }
-    return value
+    return byField[header] != null ? byField[header] : ''
   })
   sheet.appendRow(row)
 
-  const body = formatEmailBody({ payload: payload })
-  const subject = payload.subject || 'Gift quiz'
+  const body = formatEmailBody(incoming)
+  const subject = payload.subject || payload.form || 'Site form'
   MailApp.sendEmail({
     to: QUINN_EMAIL,
     subject: subject,
