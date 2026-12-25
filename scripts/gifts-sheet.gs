@@ -49,6 +49,8 @@ const TRADING_HEADERS = [
   'Can offer',
   'Labor picks',
   'Wishlist picks',
+  'NQA help picks',
+  'NQA test picks',
   'Intent',
   'Join help list',
   'Notes',
