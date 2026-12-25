@@ -25,9 +25,15 @@ import { giftCategories } from '@/data/gifts-quiz'
 import {
   gaiwanLinks,
   laborOfferId,
+  extraWishlistLinks,
   laborTasks,
   littleThings,
-  practicalItems,
+  nqaHelpLanes,
+  nqaOfferId,
+  nqaProductTestingId,
+  nqaSite,
+  nqaTestProducts,
+  practicalLinks,
   teaLinks,
   teaPetLinks,
   tradingOfferOptions,
@@ -82,6 +88,8 @@ export const TradingPage = () => {
   const [offerIds, setOfferIds] = useState<string[]>([])
   const [laborTaskIds, setLaborTaskIds] = useState<string[]>([])
   const [wishlistItemIds, setWishlistItemIds] = useState<string[]>([])
+  const [nqaHelpIds, setNqaHelpIds] = useState<string[]>([])
+  const [nqaTestIds, setNqaTestIds] = useState<string[]>([])
   const [intent, setIntent] = useState<TradingIntent | ''>('')
   const [joinHelpList, setJoinHelpList] = useState(false)
   const [notes, setNotes] = useState('')
@@ -118,16 +126,51 @@ export const TradingPage = () => {
     scrollToForm()
   }
 
+  const selectNqaOffer = () => {
+    setOfferIds((current) => {
+      return current.includes(nqaOfferId) ? current : [...current, nqaOfferId]
+    })
+  }
+
+  const toggleNqaTest = ({ id }: { id: string }) => {
+    setNqaTestIds((current) => {
+      const next = toggleListValue({ values: current, value: id })
+      setNqaHelpIds((helps) => {
+        if (next.length === 0) {
+          return helps.filter((helpId) => {
+            return helpId !== nqaProductTestingId
+          })
+        }
+        return helps.includes(nqaProductTestingId) ? helps : [...helps, nqaProductTestingId]
+      })
+      return next
+    })
+    selectNqaOffer()
+    scrollToForm()
+  }
+
+  const offerToTestAProduct = () => {
+    setNqaHelpIds((current) => {
+      return current.includes(nqaProductTestingId) ? current : [...current, nqaProductTestingId]
+    })
+    selectNqaOffer()
+    scrollToForm()
+  }
+
   const wishlistItemLabel = ({ id }: { id: string }) => {
-    const practical = practicalItems.find((item) => item.id === id)
-    if (practical) {
-      return practical.label
-    }
     const little = littleThings.find((item) => item.id === id)
     if (little) {
       return little.label
     }
-    const link = [...teaLinks, ...gaiwanLinks, ...trayLinks, ...teaPetLinks, ...travelSetLinks].find(
+    const link = [
+      ...practicalLinks,
+      ...extraWishlistLinks,
+      ...teaLinks,
+      ...gaiwanLinks,
+      ...trayLinks,
+      ...teaPetLinks,
+      ...travelSetLinks,
+    ].find(
       (item) => {
         return item.url === id
       }
@@ -186,6 +229,16 @@ export const TradingPage = () => {
                 return wishlistItemLabel({ id })
               })
               .join(', '),
+            'NQA help picks': nqaHelpIds
+              .map((id) => {
+                return nqaHelpLanes.find((lane) => lane.id === id)?.label ?? id
+              })
+              .join(', '),
+            'NQA test picks': nqaTestIds
+              .map((id) => {
+                return nqaTestProducts.find((product) => product.id === id)?.name ?? id
+              })
+              .join(', '),
             Intent: intent,
             'Join help list': joinHelpList ? 'Yes' : 'No',
             Notes: notes.trim(),
@@ -197,6 +250,8 @@ export const TradingPage = () => {
             offerIds,
             laborTaskIds,
             wishlistItemIds,
+            nqaHelpIds,
+            nqaTestIds,
             intent,
             joinHelpList,
             notes,
@@ -305,24 +360,10 @@ export const TradingPage = () => {
 
       <ContentPanel className="space-y-5">
         <h2 className="resume-section-heading">Practical items I need / buy anyway</h2>
-        <OptionChips
-          options={practicalItems}
+        <SuggestedLinks
+          links={practicalLinks}
           selectedIds={wishlistItemIds}
-          onChange={({ selectedIds }) => {
-            const practicalIds = new Set(practicalItems.map((item) => item.id))
-            setWishlistItemIds((current) => {
-              const kept = current.filter((id) => {
-                return !practicalIds.has(id)
-              })
-              return [...kept, ...selectedIds]
-            })
-            if (selectedIds.length > 0) {
-              setOfferIds((current) => {
-                return current.includes(wishlistOfferId) ? current : [...current, wishlistOfferId]
-              })
-            }
-            scrollToForm()
-          }}
+          onSelect={toggleWishlistItem}
         />
       </ContentPanel>
 
@@ -557,6 +598,134 @@ export const TradingPage = () => {
         />
       </ContentPanel>
 
+      <ContentPanel className="space-y-5">
+        <h2 className="resume-section-heading">Wishlist picks</h2>
+        <SuggestedLinks
+          links={extraWishlistLinks}
+          selectedIds={wishlistItemIds}
+          onSelect={toggleWishlistItem}
+        />
+      </ContentPanel>
+
+      <ContentPanel className="space-y-5 text-lg leading-relaxed text-white/85">
+        <h2 className="resume-section-heading">Neuroqueer Apothecary things</h2>
+        <p className="text-xl font-semibold text-neon-cyan">
+          Skills, time, and care in exchange for guides, coaching, credit, or a mix we name out loud.
+        </p>
+        <p>
+          The{' '}
+          <a href={nqaSite} className="content-link" target="_blank" rel="noopener noreferrer">
+            Neuroqueer Apothecary
+          </a>{' '}
+          is mostly me (Quinn), a laptop, and a lot of community knowledge. Money helps. So does
+          someone who can post, draw a mark, run the shop for a week, or use a resource and say
+          &ldquo;this part is a mess.&rdquo;
+        </p>
+        <p>
+          This is a trade board, not a job listing and not unpaid homework. If you have capacity and
+          a skill we need, we figure out what you get back: free access to a guide, a coaching
+          session, a portfolio credit, your name in the acknowledgements, or something else that
+          feels even. If you need to stop, you stop. Disabled time is real here and your spoons are
+          valuable.
+        </p>
+        <p>
+          Email{' '}
+          <a href="mailto:quinndelafleur@gmail.com" className="content-link">
+            quinndelafleur@gmail.com
+          </a>{' '}
+          with which lane you are offering and what you would want in return. Instagram is{' '}
+          <a
+            href="https://www.instagram.com/neuroqueerapothecary"
+            className="content-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @neuroqueerapothecary
+          </a>
+          ; TikTok is{' '}
+          <a
+            href="https://www.tiktok.com/@neuroqueer.apothecary"
+            className="content-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @neuroqueer.apothecary
+          </a>
+          . You can also pick a lane below and send it through the form.
+        </p>
+        <h3 className="text-xl font-semibold text-neon-green">What would help right now</h3>
+        <p>A list of trades that would actually move the business, not a wishlist of vibes.</p>
+        <OptionChips
+          options={nqaHelpLanes}
+          selectedIds={nqaHelpIds}
+          onChange={({ selectedIds }) => {
+            setNqaHelpIds(selectedIds)
+            if (selectedIds.length > 0) {
+              selectNqaOffer()
+            }
+            if (!selectedIds.includes(nqaProductTestingId)) {
+              setNqaTestIds([])
+            }
+            scrollToForm()
+          }}
+        />
+        <ExpandableSection title="Product testing">
+          <div className="space-y-5">
+            <p>
+              Testers get the resource (or the relevant stretch of it) without paying, use it the way
+              they actually would, and send notes. Confusing, missing, inaccessible, too long, too
+              clinical, or &ldquo;I needed this yesterday and could not find it&rdquo; are all useful.
+              You do not have to be an expert, just someone who will be honest.
+            </p>
+            <p>
+              Why you might benefit: you get the thing you were going to need anyway, you shape the
+              next version before it hardens, and if you want your name on it, we can put it there.
+            </p>
+            <ul className="space-y-6">
+              {nqaTestProducts.map((product) => {
+                const isSelected = nqaTestIds.includes(product.id)
+                return (
+                  <li key={product.id} className="space-y-3">
+                    <a
+                      href={product.href}
+                      className="content-link text-xl font-semibold"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {product.name}
+                    </a>
+                    <p>{product.whyTest}</p>
+                    <button
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => {
+                        toggleNqaTest({ id: product.id })
+                      }}
+                      className={`quiz-chip ${
+                        isSelected
+                          ? 'border-neon-green bg-neon-green/20 text-neon-green'
+                          : 'border-neon-cyan/30 text-white/85'
+                      }`}
+                    >
+                      {isSelected ? 'Added to form' : 'Add to form'}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            <p>
+              Say which title you want to test and how you would use it. One product is plenty. If
+              you have capacity for more than one, say that too.
+            </p>
+            <div className="flex justify-center pt-2">
+              <button type="button" onClick={offerToTestAProduct} className="project-visit-button">
+                Offer to test a product →
+              </button>
+            </div>
+          </div>
+        </ExpandableSection>
+      </ContentPanel>
+
       <ContentPanel className="space-y-4 text-lg leading-relaxed text-white/85">
         <h2 className="resume-section-heading">Not sure what to get?</h2>
         <p>Ask me!</p>
@@ -623,8 +792,8 @@ export const TradingPage = () => {
               What can you offer?
             </legend>
             <p className="mb-3 text-sm text-white/60">
-              Pick a category. Clicking a labor task or wishlist item above selects the matching
-              option here.
+              Pick a category. Clicking a labor task, wishlist item, or Neuroqueer Apothecary lane
+              above selects the matching option here.
             </p>
             <OptionChips
               options={tradingOfferOptions}
@@ -637,9 +806,54 @@ export const TradingPage = () => {
                 if (!selectedIds.includes(laborOfferId)) {
                   setLaborTaskIds([])
                 }
+                if (!selectedIds.includes(nqaOfferId)) {
+                  setNqaHelpIds([])
+                  setNqaTestIds([])
+                }
               }}
             />
           </fieldset>
+          {offerIds.includes(nqaOfferId) ? (
+            <>
+              <fieldset>
+                <legend className="mb-2 text-sm uppercase tracking-wide text-neon-cyan">
+                  Neuroqueer Apothecary help
+                </legend>
+                <p className="mb-3 text-sm text-white/60">
+                  Which lane are you offering? Add what you want in return in notes.
+                </p>
+                <OptionChips
+                  options={nqaHelpLanes}
+                  selectedIds={nqaHelpIds}
+                  onChange={({ selectedIds }) => {
+                    setNqaHelpIds(selectedIds)
+                    if (!selectedIds.includes(nqaProductTestingId)) {
+                      setNqaTestIds([])
+                    }
+                  }}
+                />
+              </fieldset>
+              {nqaHelpIds.includes(nqaProductTestingId) ? (
+                <fieldset>
+                  <legend className="mb-2 text-sm uppercase tracking-wide text-neon-cyan">
+                    Products to test
+                  </legend>
+                  <p className="mb-3 text-sm text-white/60">
+                    One product is plenty. Say in notes how you would use it.
+                  </p>
+                  <OptionChips
+                    options={nqaTestProducts.map((product) => {
+                      return { id: product.id, label: product.name }
+                    })}
+                    selectedIds={nqaTestIds}
+                    onChange={({ selectedIds }) => {
+                      setNqaTestIds(selectedIds)
+                    }}
+                  />
+                </fieldset>
+              ) : null}
+            </>
+          ) : null}
           <fieldset>
             <legend className="mb-2 text-sm uppercase tracking-wide text-neon-cyan">
               Is this a gift, trade, or offer of help?

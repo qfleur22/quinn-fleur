@@ -19,7 +19,12 @@ const jsonResponse = ({
 }): Response => {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Accept',
+    },
   })
 }
 
@@ -57,110 +62,231 @@ export const handleSiteForm = async ({
     return value.trim() !== ''
   })
 
+  const subject = submission.subject ?? fallbackSubject
+  const submittedAt = submission.submittedAt ?? new Date().toISOString()
+  const textContent = [
+    `Submitted at: ${submittedAt}`,
+    `Page: ${pageUrl}`,
+    ...filledFields.map(([key, value]) => {
+      return `${key}: ${value}`
+    }),
+  ].join('\n')
+
+  const emailResult = await sendSiteFormEmail({
+    env,
+    subject,
+    textContent,
+    visitorCopyEmail: submission.visitorCopyEmail,
+    pageUrl,
+    submittedAt,
+    filledFields,
+  })
+  if (!emailResult.ok) {
+    console.error(emailResult.message ?? 'Unable to email this form.')
+  }
+
+  const sheetOk = await writeSheetRow({
+    env,
+    fallbackSubject,
+    subject,
+    pageUrl,
+    visitorCopyEmail: submission.visitorCopyEmail ?? '',
+    submittedAt,
+    summary,
+  })
+
+  if (emailResult.ok || sheetOk) {
+    return jsonResponse({ body: { success: true } })
+  }
+
+  return jsonResponse({
+    body: {
+      success: false,
+      message: emailResult.message ?? 'Unable to send this form.',
+    },
+    status: 502,
+  })
+}
+
+const writeSheetRow = async ({
+  env,
+  fallbackSubject,
+  subject,
+  pageUrl,
+  visitorCopyEmail,
+  submittedAt,
+  summary,
+}: {
+  env: SiteFormEnv
+  fallbackSubject: string
+  subject: string
+  pageUrl: string
+  visitorCopyEmail: string
+  submittedAt: string
+  summary: Record<string, string>
+}): Promise<boolean> => {
+  const sheetWebhook = env.GIFTS_SHEET_WEBHOOK || giftsSheetWebhook
+  if (!sheetWebhook) {
+    return false
+  }
+
+  try {
+    const sheetResponse = await fetch(sheetWebhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        form: fallbackSubject,
+        subject,
+        pageUrl,
+        visitorCopyEmail,
+        formFields: [
+          {
+            field: 'Submitted at',
+            value: submittedAt,
+          },
+          ...Object.entries(summary).map(([field, value]) => {
+            return { field, value }
+          }),
+        ],
+      }),
+      redirect: 'manual',
+      signal: AbortSignal.timeout(15000),
+    })
+    return sheetResponse.status >= 200 && sheetResponse.status < 400
+  } catch (error) {
+    console.error(error)
+    return false
+  }
+}
+
+const sendSiteFormEmail = async ({
+  env,
+  subject,
+  textContent,
+  visitorCopyEmail,
+  pageUrl,
+  submittedAt,
+  filledFields,
+}: {
+  env: SiteFormEnv
+  subject: string
+  textContent: string
+  visitorCopyEmail?: string
+  pageUrl: string
+  submittedAt: string
+  filledFields: Array<[string, string]>
+}): Promise<{ ok: boolean; message?: string }> => {
+  if (env.BREVO_API_KEY) {
+    const brevoResult = await sendBrevoFormEmail({
+      apiKey: env.BREVO_API_KEY,
+      subject,
+      textContent,
+      visitorCopyEmail,
+    })
+    if (brevoResult.ok) {
+      return { ok: true }
+    }
+    console.error('Brevo form email failed', brevoResult.message)
+  }
+
   const formBody = new URLSearchParams()
-  formBody.set('_subject', submission.subject ?? fallbackSubject)
+  formBody.set('_subject', subject)
   formBody.set('_template', 'table')
   formBody.set('_captcha', 'false')
   formBody.set('_url', pageUrl)
-  formBody.set('submittedAt', submission.submittedAt ?? new Date().toISOString())
-  if (submission.visitorCopyEmail) {
-    formBody.set('_cc', submission.visitorCopyEmail)
+  formBody.set('submittedAt', submittedAt)
+  if (visitorCopyEmail) {
+    formBody.set('_cc', visitorCopyEmail)
   }
   filledFields.forEach(([key, value]) => {
     formBody.set(key, value)
   })
 
-  const emailResponse = await fetch(`https://formsubmit.co/ajax/${quinnEmail}`, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-    },
-    body: formBody,
-    signal: AbortSignal.timeout(12000),
-  })
-  const emailText = await emailResponse.text()
-  let emailJson: { success?: boolean | string; message?: string } | null = null
   try {
-    emailJson = JSON.parse(emailText) as { success?: boolean | string; message?: string }
+    const emailResponse = await fetch(`https://formsubmit.co/ajax/${quinnEmail}`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+      },
+      body: formBody,
+      signal: AbortSignal.timeout(12000),
+    })
+    const emailText = await emailResponse.text()
+    let emailJson: { success?: boolean | string; message?: string } | null = null
+    try {
+      emailJson = JSON.parse(emailText) as { success?: boolean | string; message?: string }
+    } catch {
+      emailJson = null
+    }
+    const emailOk =
+      emailResponse.status >= 200 &&
+      emailResponse.status < 400 &&
+      (emailJson ? emailJson.success === true || emailJson.success === 'true' : true)
+    if (emailOk) {
+      return { ok: true }
+    }
+    return {
+      ok: false,
+      message:
+        emailJson?.message ??
+        'Unable to email this form. Confirm the FormSubmit activation email for quinndelafleur@gmail.com if this is the first send from this domain.',
+    }
   } catch {
-    emailJson = null
+    return { ok: false, message: 'Unable to email this form.' }
   }
-  const emailOk =
-    emailResponse.status >= 200 &&
-    emailResponse.status < 400 &&
-    (emailJson ? emailJson.success === true || emailJson.success === 'true' : true)
+}
 
-  if (!emailOk && env.BREVO_API_KEY) {
-    const textContent = filledFields
-      .map(([key, value]) => {
-        return `${key}: ${value}`
-      })
-      .join('\n')
+const sendBrevoFormEmail = async ({
+  apiKey,
+  subject,
+  textContent,
+  visitorCopyEmail,
+}: {
+  apiKey: string
+  subject: string
+  textContent: string
+  visitorCopyEmail?: string
+}): Promise<{ ok: boolean; message?: string }> => {
+  const payload: {
+    sender: { name: string; email: string }
+    to: Array<{ email: string }>
+    subject: string
+    textContent: string
+    cc?: Array<{ email: string }>
+  } = {
+    sender: { name: 'quinnfleur.com', email: quinnEmail },
+    to: [{ email: quinnEmail }],
+    subject,
+    textContent,
+  }
+  if (visitorCopyEmail) {
+    payload.cc = [{ email: visitorCopyEmail }]
+  }
+
+  try {
     const brevoMail = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
       headers: {
         accept: 'application/json',
         'content-type': 'application/json',
-        'api-key': env.BREVO_API_KEY,
+        'api-key': apiKey,
       },
-      body: JSON.stringify({
-        sender: { name: 'quinnfleur.com', email: quinnEmail },
-        to: [{ email: quinnEmail }],
-        subject: submission.subject ?? fallbackSubject,
-        textContent,
-      }),
+      body: JSON.stringify(payload),
     })
-    if (!brevoMail.ok) {
-      return jsonResponse({
-        body: {
-          success: false,
-          message: emailJson?.message ?? 'Unable to email this form.',
-        },
-        status: 502,
-      })
+    if (brevoMail.ok) {
+      return { ok: true }
     }
-  } else if (!emailOk) {
-    return jsonResponse({
-      body: {
-        success: false,
-        message:
-          emailJson?.message ??
-          'Unable to email this form. Confirm the FormSubmit activation email for quinndelafleur@gmail.com if this is the first send from this domain.',
-      },
-      status: 502,
-    })
-  }
-
-  const sheetWebhook = env.GIFTS_SHEET_WEBHOOK || giftsSheetWebhook
-  if (sheetWebhook) {
+    const brevoText = await brevoMail.text()
+    let brevoJson: { message?: string } | null = null
     try {
-      await fetch(sheetWebhook, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          form: fallbackSubject,
-          subject: submission.subject ?? fallbackSubject,
-          pageUrl,
-          visitorCopyEmail: submission.visitorCopyEmail ?? '',
-          formFields: [
-            {
-              field: 'Submitted at',
-              value: submission.submittedAt ?? new Date().toISOString(),
-            },
-            ...Object.entries(summary).map(([field, value]) => {
-              return { field, value }
-            }),
-          ],
-        }),
-        redirect: 'manual',
-        signal: AbortSignal.timeout(15000),
-      })
-    } catch (error) {
-      console.error(error)
+      brevoJson = JSON.parse(brevoText) as { message?: string }
+    } catch {
+      brevoJson = null
     }
+    return { ok: false, message: brevoJson?.message ?? 'Unable to email this form.' }
+  } catch {
+    return { ok: false, message: 'Unable to email this form.' }
   }
-
-  return jsonResponse({ body: { success: true } })
 }
 
 export const handleBrevoSubscribe = async ({
@@ -170,6 +296,16 @@ export const handleBrevoSubscribe = async ({
   request: Request
   env: SiteFormEnv
 }): Promise<Response> => {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Accept',
+      },
+    })
+  }
   if (request.method !== 'POST') {
     return jsonResponse({ body: { success: false, message: 'Method not allowed' }, status: 405 })
   }
@@ -249,6 +385,16 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
     const pathname = url.pathname.replace(/\/+$/, '') || '/'
+    if (request.method === 'OPTIONS' && pathname.startsWith('/api/')) {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          'Access-Control-Allow-Origin': '*',
+          'Access-Control-Allow-Methods': 'POST, OPTIONS',
+          'Access-Control-Allow-Headers': 'Content-Type, Accept',
+        },
+      })
+    }
     if (pathname === '/api/gifts-quiz') {
       return handleSiteForm({
         request,

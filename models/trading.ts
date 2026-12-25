@@ -2,6 +2,7 @@ export interface TradingLink {
   label: string
   url: string
   note?: string
+  image?: string
 }
 
 export interface TradingChoice {
@@ -14,6 +15,18 @@ export interface TradingChoice {
 export interface TradingOfferOption {
   id: string
   label: string
+}
+
+export interface NqaHelpLane {
+  id: string
+  label: string
+}
+
+export interface NqaTestProduct {
+  id: string
+  name: string
+  href: string
+  whyTest: string
 }
 
 export type TradingIntent = 'gift' | 'trade' | 'help'

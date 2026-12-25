@@ -20,6 +20,13 @@ export default function GiftsPage() {
         rest.
       </PageIntro>
       <GiftsQuizLoader />
+      <p className="mt-10 text-center text-lg text-white/80">
+        Want to know what I want? Check out the{' '}
+        <a href="/trading" className="content-link">
+          trading page
+        </a>
+        .
+      </p>
     </PageShell>
   )
 }
